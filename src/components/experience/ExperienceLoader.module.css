@@ -1,0 +1,18 @@
+.wrap {
+  position: absolute;
+  inset: 0;
+}
+
+.wrap canvas {
+  display: block;
+  touch-action: pan-y;
+}
+
+.poster {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(55% 45% at 50% 42%, rgba(255, 99, 99, 0.12), transparent 70%),
+    radial-gradient(120% 90% at 50% 130%, rgba(255, 255, 255, 0.05), transparent 60%),
+    var(--bg);
+}
