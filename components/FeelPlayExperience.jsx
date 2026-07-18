@@ -1,10 +1,11 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 
+// Ba lớp hoàn thiện (giữ nguyên id ứng với vật liệu 3D, chỉ đổi nhãn hiển thị).
 const FINISHES = [
-  ["sabi-sumi", "Sabi · Sumi", "錆 澄"],
-  ["tsuya-sumi", "Tsuya · Sumi", "艶 澄"],
-  ["tsuya-sabi", "Tsuya · Sabi", "艶 錆"],
+  ["sabi-sumi", "Nhám · Trong", "N·T"],
+  ["tsuya-sumi", "Bóng · Trong", "B·T"],
+  ["tsuya-sabi", "Bóng · Nhám", "B·N"],
 ];
 
 export default function FeelPlayExperience() {
@@ -28,7 +29,7 @@ export default function FeelPlayExperience() {
           onReady: () => setReady(true),
         });
       } catch (e) {
-        console.error("Feel & Play scene failed:", e);
+        console.error("Kitca — scene Cảm & Gõ lỗi:", e);
       }
     })();
     return () => sceneRef.current?.dispose?.();
@@ -42,16 +43,16 @@ export default function FeelPlayExperience() {
   return (
     <section className="fp-stage" data-od-id="feelplay-configurator">
       <canvas ref={canvasRef} className={`fp-canvas${ready ? " ready" : ""}`} />
-      {!ready && <div className="fp-loading"><span>Loading 3D…</span></div>}
+      {!ready && <div className="fp-loading"><span>Đang tải 3D…</span></div>}
 
       <div className="fp-overlay">
-        <div className="eyebrow">Feel &amp; Play</div>
-        <h1>Type<br />to feel it</h1>
-        <p className="fp-hint">Type on your keyboard, or click the keys, to press them. Swap the urushi finish below.</p>
+        <div className="eyebrow">Cảm &amp; Gõ</div>
+        <h1>Gõ thử<br />để cảm nhận</h1>
+        <p className="fp-hint">Gõ trên bàn phím của bạn, hoặc bấm vào các phím, để nhấn thử. Đổi lớp hoàn thiện ở bên dưới.</p>
       </div>
 
       <div className="fp-panel" data-od-id="fp-control-panel">
-        <div className="fp-panel-title">Urushi finish</div>
+        <div className="fp-panel-title">Lớp hoàn thiện</div>
         <div className="fp-finishes">
           {FINISHES.map(([id, label, glyph]) => (
             <button
@@ -68,11 +69,11 @@ export default function FeelPlayExperience() {
         <button
           className={`fp-sound${sound ? " on" : ""}`}
           onClick={() => setSound((s) => !s)}
-          aria-label="Toggle typing sound"
+          aria-label="Bật/tắt âm thanh gõ"
           data-od-id="fp-sound-toggle"
         >
           <img src={`/assets/images/feel-and-play/icons/sound-${sound ? "on" : "off"}.svg`} alt="" />
-          <span>{sound ? "Sound on" : "Sound off"}</span>
+          <span>{sound ? "Bật âm" : "Tắt âm"}</span>
         </button>
       </div>
     </section>

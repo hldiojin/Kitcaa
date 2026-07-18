@@ -5,20 +5,20 @@ import SpecAccordion from "@/components/SpecAccordion";
 import TechSpecExperience from "@/components/TechSpecExperience";
 
 export const metadata = {
-  title: "Tech & Spec — KASANÉ",
+  title: "Thông số — Kitca",
   description:
-    "Precision in every detail — the engineering behind KASANÉ, part by part, and the full technical specification.",
+    "Chính xác trong từng chi tiết — kỹ thuật đằng sau Kitca, từng bộ phận một, cùng bảng thông số kỹ thuật đầy đủ.",
 };
 
-// Verbatim from the site's Tech & Spec accordion.
+// Bảng thông số Kitca (accordion 7 mục).
 const SPECS = [
-  ["01", "Dimensions & Weight", "Compact 65% form factor. Precision-milled frame with a hand-finished urushi shell; weight tuned for a planted, premium feel on the desk."],
-  ["02", "Materials & Finish", "Urushi lacquer over an aluminium frame, glass accents, wood detailing and PBT keycaps — combining two of three lacquer expressions: 艶 Tsuya, 錆 Sabi, 澄 Sumi."],
-  ["03", "PCB & Layout", "Hot-swappable PCB with per-key wiring, supporting a wide range of switch types so the typing feel can be tuned to preference."],
-  ["04", "Supported Layouts", "ANSI and ISO layouts across common 65% arrangements, with software remapping for every key."],
-  ["05", "Connection & Controls", "Wired and wireless connectivity with an integrated rotary knob module for volume and custom controls."],
-  ["06", "Box Contents", "Keyboard, engraved numbered metal authenticity tag, cable, keycap & switch puller, and spare switches."],
-  ["07", "Care & Maintenance", "Wipe the lacquered surface with a soft dry cloth. Avoid solvents and prolonged direct sunlight to preserve the depth of the urushi finish."],
+  ["01", "Kích thước & Trọng lượng", "Layout 65% nhỏ gọn. Khung phay chính xác, vỏ hoàn thiện thủ công; trọng lượng được cân để phím nằm chắc, cho cảm giác cao cấp trên bàn."],
+  ["02", "Chất liệu & Hoàn thiện", "Lớp sơn phủ trên khung nhôm, điểm nhấn kính, chi tiết gỗ và keycap PBT — phối hài hòa giữa vẻ bóng, nhám và trong."],
+  ["03", "PCB & Layout", "PCB hot-swap, đi dây từng phím, hỗ trợ nhiều loại switch để bạn tinh chỉnh cảm giác gõ theo ý thích — tháo lắp không cần hàn."],
+  ["04", "Layout hỗ trợ", "Hỗ trợ layout ANSI và ISO ở các bố cục 65% phổ biến, đổi phím (remap) mọi nút bằng phần mềm."],
+  ["05", "Kết nối & Điều khiển", "Kết nối có dây và không dây, kèm núm xoay tích hợp để chỉnh âm lượng và các thao tác tùy biến."],
+  ["06", "Trong hộp có gì", "Bàn phím, thẻ kim loại khắc số phiên bản, cáp, dụng cụ tháo keycap và switch, cùng vài switch dự phòng."],
+  ["07", "Bảo quản & Vệ sinh", "Lau bề mặt bằng khăn khô, mềm. Tránh dung môi và ánh nắng trực tiếp lâu để giữ độ bền và độ sâu của lớp hoàn thiện."],
 ];
 
 export default function TechAndSpec() {
@@ -27,18 +27,18 @@ export default function TechAndSpec() {
       <SiteHeader />
       <main className="page" data-od-id="techspec-page">
         <section className="ts-hero" data-od-id="techspec-hero">
-          <h1>Precision in Every Detail</h1>
+          <h1>Chính xác trong từng chi tiết</h1>
           <p>
-            While KASANÉ embodies the spirit of handcrafted urushi lacquer, it is also engineered for
-            modern performance. Every element — from battery life to software support — is designed to
-            meet the needs of professionals who expect both reliability and refinement.
+            Kitca mang tinh thần hoàn thiện thủ công, nhưng cũng được chế tạo cho hiệu năng hiện đại.
+            Từng chi tiết — từ thời lượng pin đến hỗ trợ phần mềm — đều được thiết kế để đáp ứng cả
+            người mới lẫn người dùng khó tính, vừa đáng tin cậy vừa tinh tế.
           </p>
         </section>
 
         <TechSpecExperience />
 
         <section className="techspec" data-od-id="techspec-table" style={{ borderTop: "1px solid var(--line)" }}>
-          <h2>TECH &amp; SPEC</h2>
+          <h2>THÔNG SỐ KỸ THUẬT</h2>
           <SpecAccordion items={SPECS} />
         </section>
 

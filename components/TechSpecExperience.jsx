@@ -1,16 +1,16 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 
-// 8 parts the live page exposes → keyboard-v3.glb node keys.
+// 8 bộ phận hiển thị trên trang → khớp với các node trong keyboard-v3.glb.
 const PARTS = [
-  ["keycaps", "Keycaps", "Durable PBT keycaps, resistant to shine and wear."],
-  ["media-knob", "Media Knob", "Integrated rotary knob for volume and custom controls."],
-  ["top-case", "Top Case", "Urushi-lacquered aluminium shell, hand-finished."],
-  ["metal-tag", "Metal Tag", "Engraved, numbered limited-edition authenticity tag."],
-  ["switches", "Switches", "Hot-swappable switches, tuned to your typing feel."],
-  ["plate", "Plate", "Mounting plate the switches seat into."],
-  ["stabilisers", "Stabilizers", "Keep longer keys steady and even."],
-  ["bottom-case", "Bottom Case", "The frame base, with rubber feet for a planted stance."],
+  ["keycaps", "Keycap", "Keycap PBT bền, hạn chế bóng và mòn theo thời gian."],
+  ["media-knob", "Núm xoay", "Núm xoay tích hợp cho âm lượng và các thao tác tùy biến."],
+  ["top-case", "Nắp trên", "Vỏ nhôm phủ sơn, hoàn thiện thủ công."],
+  ["metal-tag", "Thẻ kim loại", "Thẻ chứng thực khắc số, thuộc phiên bản giới hạn."],
+  ["switches", "Switch", "Switch hot-swap, tinh chỉnh theo cảm giác gõ của bạn."],
+  ["plate", "Plate", "Tấm plate để các switch gá vào."],
+  ["stabilisers", "Stab (chống rung)", "Giữ cho các phím dài ổn định và cân đều."],
+  ["bottom-case", "Nắp dưới", "Phần đế khung, có chân cao su để phím nằm chắc."],
 ];
 const BY_KEY = Object.fromEntries(PARTS.map(([k, l, d]) => [k, { l, d }]));
 
@@ -31,10 +31,10 @@ export default function TechSpecExperience() {
           canvas: canvasRef.current,
           assetBase: "/assets",
           onReady: () => setReady(true),
-          onHover: (key) => setActive(key), // 3D hover → sync list + panel
+          onHover: (key) => setActive(key), // hover trên 3D → đồng bộ danh sách + bảng
         });
       } catch (e) {
-        console.error("Tech & Spec scene failed:", e);
+        console.error("Kitca — scene Thông số lỗi:", e);
       }
     })();
     return () => sceneRef.current?.dispose?.();
@@ -61,7 +61,7 @@ export default function TechSpecExperience() {
 
       <div className="ts-viewport">
         <canvas ref={canvasRef} className={`ts-canvas${ready ? " ready" : ""}`} />
-        {!ready && <div className="fp-loading"><span>Loading 3D…</span></div>}
+        {!ready && <div className="fp-loading"><span>Đang tải 3D…</span></div>}
       </div>
 
       <div className="ts-info" data-od-id="techspec-info">
@@ -71,7 +71,7 @@ export default function TechSpecExperience() {
             <p className="ts-info-desc">{cur.d}</p>
           </div>
         ) : (
-          <p className="ts-info-hint">Hover over one of the parts on the left list</p>
+          <p className="ts-info-hint">Rê chuột vào một bộ phận ở danh sách bên trái</p>
         )}
       </div>
     </section>

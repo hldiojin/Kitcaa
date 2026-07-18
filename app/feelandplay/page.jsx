@@ -4,18 +4,17 @@ import ScrollReveal from "@/components/ScrollReveal";
 import FeelPlayExperience from "@/components/FeelPlayExperience";
 
 export const metadata = {
-  title: "Feel & Play — KASANÉ",
+  title: "Cảm & Gõ — Kitca",
   description:
-    "Feel & Play — the multisensory side of KASANÉ. Hot-swappable switches let you tune your ideal typing feel and sound.",
+    "Cảm & Gõ — mặt cảm giác của Kitca. Switch hot-swap giúp bạn tinh chỉnh cảm giác gõ và âm thanh theo đúng ý mình.",
 };
 
-// Switch families are hot-swappable (verified: home Tech&Spec #03). Descriptions are
-// universal mechanical-switch definitions; only Linear carries verified product numbers.
+// Các dòng switch đều hot-swap. Mô tả hướng tới người mới, dễ hình dung.
 const SWITCHES = [
-  ["Linear", "switch-linear", "A smooth, consistent keystroke with no bump or click.", "45 cN · 2.0 / 4.0 mm"],
-  ["Tactile", "switch-tactile", "A noticeable bump at the actuation point for typing feedback.", "Tactile bump"],
-  ["Clicky", "switch-clicky", "A tactile bump paired with a crisp, audible click.", "Click + bump"],
-  ["Silent", "switch-silent", "Dampened travel for near-noiseless, late-night typing.", "Dampened"],
+  ["Linear", "switch-linear", "Hành trình mượt, đều, không khấc, không tiếng click. Dễ làm quen cho người mới.", "45 cN · 2.0 / 4.0 mm"],
+  ["Tactile", "switch-tactile", "Có một khấc nhẹ ở điểm nhận phím, cho phản hồi rõ khi gõ.", "Có khấc phản hồi"],
+  ["Clicky", "switch-clicky", "Vừa có khấc, vừa có tiếng click giòn và rõ.", "Click + khấc"],
+  ["Silent", "switch-silent", "Hành trình được giảm chấn, gõ êm gần như không tiếng — hợp gõ đêm.", "Giảm chấn, êm"],
 ];
 
 export default function FeelAndPlay() {
@@ -26,27 +25,27 @@ export default function FeelAndPlay() {
         <FeelPlayExperience />
 
         <section className="section-pad" data-od-id="feelplay-video">
-          <span className="kicker">Watch · View</span>
-          <h2>In motion</h2>
+          <span className="kicker">Xem · Trải nghiệm</span>
+          <h2>Chuyển động</h2>
           <div className="video-grid">
             <div className="fp-card reveal" data-od-id="fp-concept">
               <video src="/assets/videos/kasane-concept-reel-w1280h720.mp4" autoPlay muted loop playsInline />
-              <div className="label">Concept Reel</div>
+              <div className="label">Video giới thiệu</div>
             </div>
             <div className="fp-card reveal" data-od-id="fp-demo">
               <video src="/assets/videos/feel-and-play-demo-medium-edited-small.mp4" autoPlay muted loop playsInline />
-              <div className="label">Feel &amp; Play Demo</div>
+              <div className="label">Demo Cảm &amp; Gõ</div>
             </div>
           </div>
         </section>
 
         <section className="section-pad" data-od-id="feelplay-switches">
-          <span className="kicker">Customize · Hot-swappable</span>
-          <h2>Choose your switch</h2>
+          <span className="kicker">Tùy biến · Hot-swap</span>
+          <h2>Chọn switch của bạn</h2>
           <div className="switch-grid">
             {SWITCHES.map(([name, img, char, spec]) => (
               <div className="switch-card reveal" key={name} data-od-id={`switch-${name.toLowerCase()}`}>
-                <img src={`/assets/images/home/${img}.webp`} alt={`${name} switch`} />
+                <img src={`/assets/images/home/${img}.webp`} alt={`Switch ${name}`} />
                 <div className="name">{name}</div>
                 <div className="char">{char}</div>
                 <div className="spec">{spec}</div>

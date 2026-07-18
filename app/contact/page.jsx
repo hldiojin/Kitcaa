@@ -2,9 +2,9 @@ import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 
 export const metadata = {
-  title: "Contact — KASANÉ",
+  title: "Liên hệ — Kitca",
   description:
-    "KASANÉ is a demo project — showcasing 3D modeling & animation, immersive web design, and interactive development. Let’s make your idea real.",
+    "Kitca — bàn phím cơ custom cho người mới bắt đầu. Liên hệ để đặt mua hoặc hỏi thêm về chiếc phím đầu tiên của bạn.",
 };
 
 export default function Contact() {
@@ -23,15 +23,17 @@ export default function Contact() {
             />
           </div>
           <div className="inner">
-            <div className="eyebrow">Contact</div>
-            <h1>Get in Touch</h1>
+            <div className="eyebrow">Liên hệ</div>
+            <h1>Kết nối với Kitca</h1>
             <p>
-              Thanks for checking out KASANÉ! This site is a demo project — the keyboard isn&apos;t
-              available to order. What is available: my skills in 3D modeling &amp; animation,
-              immersive web design, and interactive development.
+              Cảm ơn bạn đã ghé Kitca! Nếu bạn đang tò mò về phím custom và chưa biết bắt đầu từ
+              đâu, thì đây chính là nơi dành cho bạn.
             </p>
-            <p>Got an idea you&apos;d like to bring to life? Let&apos;s make it real together.</p>
-            <a className="cta" href="/" data-od-id="contact-cta">View Works</a>
+            <p>
+              Có câu hỏi, hoặc muốn đặt một chiếc Kitca cho riêng mình? Hãy nhắn cho chúng tôi —
+              Kitca sẽ đồng hành cùng bạn từ những phím đầu tiên.
+            </p>
+            <a className="cta" href="/" data-od-id="contact-cta">Khám phá Kitca</a>
           </div>
         </section>
         <SiteFooter />

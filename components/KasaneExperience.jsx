@@ -128,8 +128,8 @@ export default function KasaneExperience() {
           },
         });
       } catch (err) {
-        console.error("KASANÉ scene failed:", err);
-        if (pct) pct.textContent = "err";
+        console.error("Kitca — scene 3D lỗi:", err);
+        if (pct) pct.textContent = "lỗi";
       }
 
       cleanupExtra = () => {

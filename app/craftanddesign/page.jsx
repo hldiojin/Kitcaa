@@ -3,23 +3,24 @@ import SiteFooter from "@/components/SiteFooter";
 import ScrollReveal from "@/components/ScrollReveal";
 
 export const metadata = {
-  title: "Craft & Design — KASANÉ",
+  title: "Thiết kế — Kitca",
   description:
-    "Handcrafted with urushi — the Japanese lacquer craft behind KASANÉ, layer by layer.",
+    "Thiết kế và hoàn thiện của Kitca — gọn gàng, tinh tế, làm ra để bạn muốn gõ mỗi ngày.",
 };
 
-// Verbatim copy harvested from kasane-keyboard.com/craftanddesign.
+// Ba lớp hoàn thiện của Kitca.
 const EXPRESSIONS = [
-  ["艶", "Tsuya", "A lustrous, glossy coat that reflects light with mirror-like depth."],
-  ["錆", "Sabi", "A tactile, opaque ground — matte and grounded to the touch."],
-  ["澄", "Sumi", "A transparent layer that reveals the depth lying beneath the surface."],
+  ["01", "Bóng", "Lớp phủ bóng, phản chiếu ánh sáng với chiều sâu như mặt gương."],
+  ["02", "Nhám", "Bề mặt nhám, mờ — chạm vào thấy chắc tay và điềm tĩnh."],
+  ["03", "Trong", "Lớp trong, để lộ chiều sâu ẩn bên dưới bề mặt."],
 ];
 
+// Bốn điều Kitca đặt vào mỗi chiếc phím.
 const MEANINGS = [
-  ["重ねる", "to pile, repeat", "Urushi is built coat by coat, each layer cured and polished to create depth. This repetition reflects patience, precision, and the timeless craft behind KASANÉ."],
-  ["套ねる", "to enclose, sheath", "This nuance suggests wrapping and protection. The keyboard is sheathed not only in lacquer, but in the care that binds tradition with modern design."],
-  ["畳ねる", "to fold, overlap", "Folding conveys harmony through overlap. Glossy, rough, and transparent finishes fold into one another, uniting contrasts in a single surface."],
-  ["複ねる", "to multiply, entwine", "This character expresses layering as complexity. In KASANÉ, digital function and artisanal craft entwine, multiplying everyday utility with elegance and luxury."],
+  ["Dễ", "dễ bắt đầu", "Kitca đến tay bạn đã lắp sẵn và gõ được ngay. Không cần biết hàn, không cần kiến thức chuyên sâu — mở hộp là chơi."],
+  ["Đẹp", "đẹp mỗi ngày", "Thiết kế tối giản, chất liệu chọn lọc. Một chiếc phím bạn muốn đặt ở nơi dễ thấy nhất trên bàn làm việc."],
+  ["Sướng", "gõ sướng tay", "Switch hot-swap, kê tay hợp lý và bộ chống rung được tinh chỉnh để mỗi phím gõ xuống đều chắc và êm."],
+  ["Riêng", "của riêng bạn", "Đổi switch, đổi keycap, đổi lớp hoàn thiện — Kitca là điểm khởi đầu để bạn tạo nên chiếc phím mang dấu ấn cá nhân."],
 ];
 
 export default function CraftAndDesign() {
@@ -31,122 +32,116 @@ export default function CraftAndDesign() {
         <section className="doc-hero" data-od-id="craft-hero">
           <div className="bg"><img src="/assets/images/craft/urushi-05.webp" alt="" /></div>
           <div className="inner reveal">
-            <div className="eyebrow">Craft &amp; Design</div>
-            <h1>Handcrafted<br />With Urushi</h1>
-            <div className="tagline">A timeless craft meets modern design</div>
+            <div className="eyebrow">Thiết kế</div>
+            <h1>Làm để<br />bạn muốn gõ</h1>
+            <div className="tagline">Tối giản, tinh tế và dễ chơi</div>
             <p className="lede">
-              KASANÉ is not just a keyboard — it is a statement of craftsmanship. Each frame is
-              finished by hand with urushi, a Japanese lacquer art perfected over centuries. The
-              result is a modern tool that carries the spirit of tradition into the digital age.
+              Kitca không chỉ là một bàn phím — mà là điểm bắt đầu dễ chịu để bạn bước vào thế giới
+              phím custom. Mỗi chiếc được hoàn thiện cẩn thận, để một người mới cũng có thể sở hữu
+              chiếc phím đẹp và gõ sướng ngay từ ngày đầu.
             </p>
           </div>
         </section>
 
-        {/* learning from traditional craft */}
+        {/* học từ sự tối giản */}
         <section className="craft-row" data-od-id="craft-tradition">
           <div className="reveal">
-            <span className="kicker">01 — Philosophy</span>
-            <h2>Learning from Traditional Craft Design</h2>
+            <span className="kicker">01 — Triết lý</span>
+            <h2>Học từ sự tối giản</h2>
           </div>
           <div className="body reveal">
             <p>
-              The design of KASANÉ draws inspiration from Japanese urushi lacquerware, where
-              everyday vessels are shaped with graceful simplicity. Traditional lacquer bowls and
-              trays were never ornate — their forms are curved, minimal, and easy to hold, created
-              this way so the beauty of the lacquer&apos;s glossy, reflective depth could shine
-              without distraction.
+              Thiết kế của Kitca lấy cảm hứng từ những vật dụng thủ công quen thuộc — nơi hình khối
+              được làm gọn gàng, dễ cầm nắm và không phô trương. Vẻ đẹp nằm ở chất liệu và tỉ lệ,
+              chứ không ở những chi tiết thừa.
             </p>
             <p>
-              KASANÉ follows the same philosophy. Its silhouette is clean and understated, shaped to
-              fit the human hand with ease, while subtle curves highlight the refined materials and
-              finishes. This restraint allows the keyboard&apos;s surface and tactile qualities to
-              speak for themselves — transforming daily typing into a moment of quiet luxury.
+              Kitca đi theo tinh thần đó. Đường nét sạch sẽ, ôm theo bàn tay, những đường cong nhẹ
+              làm nổi bật chất liệu và lớp hoàn thiện. Sự tiết chế này để bề mặt và cảm giác chạm tự
+              lên tiếng — biến việc gõ phím hằng ngày thành một khoảnh khắc dễ chịu.
             </p>
           </div>
         </section>
 
         <section className="craft-row" data-od-id="craft-ukiyoe">
           <figure className="craft-figure pair reveal">
-            <img src="/assets/images/craft/ukiyo-e-05.png" alt="Ukiyo-e woodblock print" />
-            <img src="/assets/images/craft/ukiyo-e-07.png" alt="Ukiyo-e woodblock print" />
-            <img src="/assets/images/craft/ukiyo-e-03.png" alt="Ukiyo-e woodblock print" />
-            <img src="/assets/images/craft/ukiyo-e-06.png" alt="Ukiyo-e woodblock print" />
+            <img src="/assets/images/craft/ukiyo-e-05.png" alt="Tranh minh họa nghệ thuật" />
+            <img src="/assets/images/craft/ukiyo-e-07.png" alt="Tranh minh họa nghệ thuật" />
+            <img src="/assets/images/craft/ukiyo-e-03.png" alt="Tranh minh họa nghệ thuật" />
+            <img src="/assets/images/craft/ukiyo-e-06.png" alt="Tranh minh họa nghệ thuật" />
           </figure>
           <div className="body reveal">
-            <span className="kicker">Heritage</span>
+            <span className="kicker">Cảm hứng</span>
             <h2 style={{ fontSize: "clamp(24px,3vw,42px)", marginBottom: 20 }}>
-              Rooted in centuries of Japanese art
+              Bắt nguồn từ vẻ đẹp của sự thủ công
             </h2>
             <p>
-              From ukiyo-e woodblock prints to temple lacquerwork, the visual language of restraint
-              and depth informs every surface of KASANÉ — where the material, not ornament, is the
-              subject.
+              Từ những nét in mộc bản đến chất liệu sơn phủ làm bằng tay, ngôn ngữ của sự tiết chế và
+              chiều sâu hiện diện trên từng bề mặt của Kitca — nơi chất liệu, chứ không phải họa tiết,
+              mới là điều đáng chú ý.
             </p>
           </div>
         </section>
 
-        {/* hand-lacquered layer by layer */}
+        {/* hoàn thiện từng lớp một */}
         <section className="craft-row" data-od-id="craft-layers">
           <figure className="craft-figure reveal">
-            <img src="/assets/images/craft/urushi-03.webp" alt="Applying urushi lacquer by hand" />
-            <figcaption>Urushi applied and cured, coat by coat</figcaption>
+            <img src="/assets/images/craft/urushi-03.webp" alt="Phủ lớp hoàn thiện bằng tay" />
+            <figcaption>Lớp phủ được làm và để khô, từng lớp một</figcaption>
           </figure>
           <div className="body reveal">
-            <span className="kicker">02 — Process</span>
-            <h2 style={{ marginBottom: 24 }}>Hand-Lacquered Layer by Layer</h2>
+            <span className="kicker">02 — Quy trình</span>
+            <h2 style={{ marginBottom: 24 }}>Hoàn thiện từng lớp một</h2>
             <p>
-              The making of each KASANÉ frame begins with the touch of an artisan&apos;s brush.
-              Layer after layer, urushi is applied with precision, then left to cure slowly before
-              being polished to a deep, glass-like finish. This is a process that cannot be rushed.
-              Each coat requires time, care, and the steady hands of a master. Subtle variations in
-              texture and depth make every frame one of a kind — a signature of the human touch.
+              Việc tạo ra mỗi khung Kitca bắt đầu từ đôi tay của người thợ. Từng lớp phủ được làm
+              cẩn thận, để khô chậm rồi đánh bóng đến độ mịn sâu như gương. Đây là công đoạn không
+              thể vội. Mỗi lớp cần thời gian, sự tỉ mỉ và bàn tay vững vàng. Những khác biệt nhỏ về
+              vân và chiều sâu khiến mỗi khung là độc nhất — dấu ấn của bàn tay con người.
             </p>
             <p>
-              Because every frame is finished entirely by hand, production is intentionally limited.
-              Each KASANÉ keyboard is part of a numbered edition, marked with a small metal tag
-              engraved with its unique identity.
+              Vì mỗi khung được hoàn thiện hoàn toàn thủ công, số lượng luôn có hạn. Mỗi chiếc Kitca
+              thuộc một phiên bản được đánh số, gắn thẻ kim loại nhỏ khắc danh tính riêng.
             </p>
-            <span className="tag-note">KASANÉ — 001 / 100</span>
+            <span className="tag-note">Kitca — 001 / 100</span>
           </div>
         </section>
 
-        {/* rich contrast in harmony — three expressions */}
+        {/* tương phản trong sự hài hòa — ba lớp hoàn thiện */}
         <section className="mean-head" data-od-id="craft-expressions">
           <div className="reveal">
-            <span className="kicker" style={{ display: "block", marginBottom: 18 }}>03 — Materials</span>
-            <h2>Rich Contrast in Harmony</h2>
+            <span className="kicker" style={{ display: "block", marginBottom: 18 }}>03 — Chất liệu</span>
+            <h2>Tương phản trong sự hài hòa</h2>
             <p>
-              With KASANÉ&apos;s minimal form, the materials take center stage — especially the
-              urushi lacquer. While objects are usually finished with one style, each KASANÉ
-              variation combines two of three expressions. Their interplay of polished and rough,
-              opaque and translucent, creates a refined harmony that elevates the keyboard into a
-              sensory experience.
+              Với hình khối tối giản của Kitca, chất liệu trở thành nhân vật chính — đặc biệt là lớp
+              hoàn thiện. Thay vì chỉ một kiểu bề mặt, mỗi phiên bản Kitca kết hợp nhiều vẻ khác nhau.
+              Sự đan xen giữa bóng và nhám, đục và trong tạo nên một sự hài hòa tinh tế, nâng chiếc
+              phím thành một trải nghiệm cho giác quan.
             </p>
           </div>
         </section>
         <div className="expr-grid">
-          {EXPRESSIONS.map(([glyph, romaji, desc]) => (
-            <div className="expr reveal" key={romaji} data-od-id={`expr-${romaji.toLowerCase()}`}>
+          {EXPRESSIONS.map(([glyph, name, desc]) => (
+            <div className="expr reveal" key={name} data-od-id={`expr-${name.toLowerCase()}`}>
               <div className="glyph">{glyph}</div>
-              <div className="romaji">{romaji}</div>
+              <div className="romaji">{name}</div>
               <div className="desc">{desc}</div>
             </div>
           ))}
         </div>
 
-        {/* oversized brand band */}
+        {/* dải chữ thương hiệu cỡ lớn */}
         <div className="brand-band" aria-hidden="true">
-          {"KASANÉ".split("").map((c, i) => <span key={i}>{c}</span>)}
+          {"Kitca".split("").map((c, i) => <span key={i}>{c}</span>)}
         </div>
 
-        {/* why kasané — depth of layering */}
+        {/* vì sao chọn Kitca */}
         <section className="mean-head" data-od-id="craft-meaning">
           <div className="reveal">
-            <h2>Why “KASANÉ”? The Depth of Layering</h2>
+            <h2>Vì sao chọn Kitca?</h2>
             <p>
-              KASANÉ comes from the Japanese verb “kasaneru (かさねる)”, whose meaning shifts with
-              the characters used. Each — 重ねる, 套ねる, 畳ねる, and 複ねる — adds a layer of
-              significance that shapes the identity of this keyboard.
+              Kitca ra đời cho những người muốn bước vào thế giới phím custom mà chưa biết bắt đầu từ
+              đâu. Bốn điều dưới đây là những gì chúng tôi đặt vào mỗi chiếc phím — và cũng là lời
+              hứa của Kitca với bạn.
             </p>
           </div>
         </section>
@@ -160,23 +155,22 @@ export default function CraftAndDesign() {
           ))}
         </div>
 
-        {/* closing dialogue */}
+        {/* lời kết */}
         <section className="dialogue" data-od-id="craft-dialogue">
           <div className="bg"><img src="/assets/images/craft/temple-02.webp" alt="" /></div>
           <div className="inner reveal">
-            <h2>A Dialogue Between Past and Future</h2>
+            <h2>Nơi bắt đầu một sở thích</h2>
             <p className="body">
-              Urushi is an ancient craft. A keyboard is a modern tool. Together, they create an
-              object that transcends both categories — functional and timeless, digital yet
-              artisanal. KASANÉ was conceived as more than a device: it is a bridge between heritage
-              and innovation, designed for those who value both precision in work and beauty in life.
-              In its form, tradition and modernity exist in harmony.
+              Phím cơ custom nghe có vẻ phức tạp, nhưng không nhất thiết phải thế. Kitca được tạo ra
+              để rút ngắn khoảng cách giữa “tò mò” và “chiếc phím đầu tiên”: đủ dễ để bắt đầu, đủ
+              chiều sâu để bạn khám phá lâu dài. Một chiếc phím vừa là công cụ làm việc mỗi ngày, vừa
+              là cánh cửa mở ra một sở thích mới.
             </p>
             <div className="quote">
-              “No two are ever alike.”
+              “Không chiếc nào giống chiếc nào.”
               <small>
-                Every keyboard carries both the artisan&apos;s touch and its history. More than a
-                device, it is a rare artifact, crafted to last, and made to be treasured.
+                Mỗi chiếc phím mang dấu ấn của người làm ra nó và của chính bạn. Hơn cả một thiết bị,
+                đó là điểm khởi đầu cho hành trình của riêng bạn.
               </small>
             </div>
           </div>

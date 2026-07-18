@@ -1,24 +1,24 @@
 import Link from "next/link";
 
-// Shared footer, reused on every route (mirrors the real site's footer).
+// Footer dùng chung cho mọi trang.
 const LINKS = [
-  ["HOME", "/"],
-  ["FEEL & PLAY", "/feelandplay"],
-  ["CRAFT & DESIGN", "/craftanddesign"],
-  ["TECH & SPEC", "/techandspec"],
-  ["CONTACT", "/contact"],
+  ["TRANG CHỦ", "/"],
+  ["CẢM & GÕ", "/feelandplay"],
+  ["THIẾT KẾ", "/craftanddesign"],
+  ["THÔNG SỐ", "/techandspec"],
+  ["LIÊN HỆ", "/contact"],
 ];
 
 export default function SiteFooter({ id = "contact-anchor" }) {
   return (
     <footer id={id} data-od-id="site-footer">
-      <div className="foot-brand">KASANÉ</div>
+      <div className="foot-brand">Kitca</div>
       <nav className="foot-nav">
         {LINKS.map(([label, href]) => (
           <Link key={href} href={href}>{label}</Link>
         ))}
       </nav>
-      <div className="copyright">©2025 KASANÉ • ALL RIGHTS RESERVED · faithful clone rebuilt with Next.js + GSAP + Three.js</div>
+      <div className="copyright">©2026 Kitca • Đã đăng ký bản quyền · Bàn phím cơ custom cho người mới bắt đầu</div>
     </footer>
   );
 }
