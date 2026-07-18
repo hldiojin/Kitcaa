@@ -12,10 +12,26 @@ const playfair = Playfair_Display({
 });
 
 export const metadata = {
+  metadataBase: new URL("https://kitcaaa.vercel.app"),
   title: "Kitca — Bàn phím cơ custom",
   description:
     "Kitca — bàn phím cơ custom cho người mới bắt đầu. Đẹp, gõ sướng và dễ tùy biến theo ý bạn.",
   icons: { icon: "/favicon.ico" },
+  openGraph: {
+    title: "Kitca — Bàn phím cơ custom",
+    description:
+      "Bàn phím cơ custom cho người mới bắt đầu. Đẹp, gõ sướng và dễ tùy biến theo ý bạn.",
+    url: "/",
+    siteName: "Kitca",
+    locale: "vi_VN",
+    type: "website",
+    images: [{ url: "/assets/images/craft/urushi-05.webp", width: 1200, height: 630, alt: "Kitca — Bàn phím cơ custom" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Kitca — Bàn phím cơ custom",
+    description: "Bàn phím cơ custom cho người mới bắt đầu.",
+  },
 };
 
 export default function RootLayout({ children }) {
