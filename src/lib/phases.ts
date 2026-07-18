@@ -51,7 +51,8 @@ export const LAYERS: Layer[] = [
   { slug: "gasket", order: 4, restY: 0.18, deltaY: 2.8, window: win(4) },
   { slug: "pcb", order: 5, restY: 0.05, deltaY: 1.9, window: win(5) },
   { slug: "foam", order: 6, restY: -0.18, deltaY: 1.0, window: win(6) },
-  { slug: "case", order: 7, restY: -0.8, deltaY: 0.0, window: [0.2, 0.34] },
+  // Case never lifts (deltaY 0); the window only sequences its caption last.
+  { slug: "case", order: 7, restY: -0.8, deltaY: 0.0, window: [0.79, 0.9] },
 ];
 
 // ── Easing / math helpers ──────────────────────────────────────────────────

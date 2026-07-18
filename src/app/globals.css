@@ -6,11 +6,16 @@
  * The page stays monochrome; the 3D keyboard carries the colour.
  * ------------------------------------------------------------------------- */
 :root {
-  /* Surface */
-  --bg: #08090a;
-  --bg-2: #0c0d0f;
-  --surface: #131417;
-  --surface-2: #191a1d;
+  /* Surface — dark slate (warmer/richer than pure black) */
+  --bg: #0e1219;
+  --bg-2: #11161f;
+  --surface: #171d28;
+  --surface-2: #1f2632;
+  /* Ambient page gradient — a soft slate glow instead of a flat void */
+  --bg-gradient:
+    radial-gradient(70% 55% at 50% 30%, rgba(255, 99, 99, 0.08), transparent 60%),
+    radial-gradient(130% 90% at 50% 0%, #1d2536, transparent 58%),
+    linear-gradient(180deg, #151b26 0%, #0f141d 55%, #0b0f16 100%);
 
   /* Foreground */
   --fg: #f7f8f8;

@@ -17,10 +17,12 @@ export default function Scene() {
     <Canvas
       dpr={[1, 1.75]}
       camera={{ position: [8.5, 5.5, 13.5], fov: 32, near: 0.1, far: 120 }}
-      gl={{ antialias: true, powerPreference: "high-performance" }}
+      gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
+      style={{ background: "transparent" }}
     >
-      <color attach="background" args={["#08090a"]} />
-      <fog attach="fog" args={["#08090a", 24, 52]} />
+      {/* Transparent canvas — the page's slate gradient shows through. Fog blends
+          distant geometry into the gradient's lower tone. */}
+      <fog attach="fog" args={["#0f141d", 26, 60]} />
 
       <Rig />
 

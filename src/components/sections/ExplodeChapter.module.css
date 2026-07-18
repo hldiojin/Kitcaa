@@ -7,7 +7,9 @@
   width: 100%;
   height: 100dvh;
   overflow: hidden;
-  background: var(--bg);
+  /* Rich slate gradient with a soft accent glow behind the board — the
+     transparent canvas renders on top of this, so the void never reads flat. */
+  background: var(--bg-gradient);
 }
 
 .reduced .pin {
@@ -35,113 +37,4 @@
   font-weight: 700;
   letter-spacing: var(--tracking-display);
   color: var(--fg);
-}
-
-.labels {
-  position: absolute;
-  inset: 0;
-}
-
-.label {
-  position: absolute;
-  display: flex;
-  gap: var(--space-3);
-  width: min(330px, 40vw);
-  padding: var(--space-4);
-  opacity: 0;
-  pointer-events: auto;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  background: color-mix(in oklab, var(--surface), transparent 15%);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  transition:
-    border-color var(--dur-base) var(--ease-out),
-    background var(--dur-base) var(--ease-out),
-    box-shadow var(--dur-base) var(--ease-out);
-}
-
-.left {
-  left: var(--gutter);
-}
-
-.right {
-  right: var(--gutter);
-  flex-direction: row-reverse;
-  text-align: right;
-}
-
-.label:hover,
-.active {
-  border-color: var(--accent);
-  background: color-mix(in oklab, var(--surface-2), transparent 8%);
-  box-shadow: 0 0 0 1px var(--accent-dim), 0 12px 40px rgba(0, 0, 0, 0.5);
-}
-
-.labelIndex {
-  flex-shrink: 0;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  line-height: 1.4;
-  color: var(--accent);
-}
-
-.labelBody {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  min-width: 0;
-}
-
-.labelName {
-  font-weight: 650;
-  font-size: 1.05rem;
-  letter-spacing: var(--tracking-tight);
-  color: var(--fg);
-}
-
-.labelRole {
-  font-size: 0.85rem;
-  line-height: 1.45;
-  color: var(--muted);
-}
-
-.labelCta {
-  margin-top: 2px;
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: var(--fg-2);
-}
-
-.hint {
-  position: absolute;
-  bottom: clamp(24px, 6vh, 56px);
-  left: 0;
-  right: 0;
-  padding: 0 var(--gutter);
-  text-align: center;
-  opacity: 0;
-  font-size: 0.95rem;
-  color: var(--fg-2);
-}
-
-@media (max-width: 768px) {
-  .label {
-    width: min(86vw, 360px);
-    left: 50%;
-    right: auto;
-    transform: translateX(-50%);
-    flex-direction: row;
-    text-align: left;
-    padding: var(--space-3);
-  }
-
-  .right {
-    flex-direction: row;
-    text-align: left;
-  }
-
-  .labelRole {
-    display: none;
-  }
 }
