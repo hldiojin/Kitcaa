@@ -1,0 +1,6 @@
+/* Playfair Display — self-hosted (fontsource, latin). Real display face used
+   for h1–h4 on kasane-keyboard.com: h1,h2,h3,h4{font-family:playfair,serif}. */
+@font-face{font-family:"Playfair Display";font-style:normal;font-weight:400;font-display:swap;src:url("playfair/latin-400-normal.woff2") format("woff2");}
+@font-face{font-family:"Playfair Display";font-style:normal;font-weight:500;font-display:swap;src:url("playfair/latin-500-normal.woff2") format("woff2");}
+@font-face{font-family:"Playfair Display";font-style:normal;font-weight:600;font-display:swap;src:url("playfair/latin-600-normal.woff2") format("woff2");}
+@font-face{font-family:"Playfair Display";font-style:normal;font-weight:700;font-display:swap;src:url("playfair/latin-700-normal.woff2") format("woff2");}

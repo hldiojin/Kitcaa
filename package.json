@@ -1,0 +1,23 @@
+{
+  "name": "kasane-next",
+  "version": "0.1.0",
+  "private": true,
+  "description": "KASANÉ — urushi lacquered keyboard. Faithful clone of kasane-keyboard.com on Next.js + GSAP + Three.js.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "gsap": "3.12.5",
+    "lenis": "^1.3.25",
+    "next": "14.2.15",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "three": "0.169.0"
+  },
+  "devDependencies": {
+    "playwright": "^1.61.1"
+  }
+}
