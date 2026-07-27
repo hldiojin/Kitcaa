@@ -44,7 +44,7 @@ export default function CraftAndDesign() {
         </section>
 
         {/* học từ sự tối giản */}
-        <section className="craft-row" data-od-id="craft-tradition">
+        <section className="craft-row" style={{ "--c": "var(--gold)" }} data-od-id="craft-tradition">
           <div className="reveal">
             <span className="kicker">01 — Triết lý</span>
             <h2>Học từ sự tối giản</h2>
@@ -63,7 +63,7 @@ export default function CraftAndDesign() {
           </div>
         </section>
 
-        <section className="craft-row" data-od-id="craft-ukiyoe">
+        <section className="craft-row" style={{ "--c": "var(--clicky)" }} data-od-id="craft-ukiyoe">
           <figure className="craft-figure pair reveal">
             <img src="/assets/images/craft/ukiyo-e-05.png" alt="Tranh minh họa nghệ thuật" />
             <img src="/assets/images/craft/ukiyo-e-07.png" alt="Tranh minh họa nghệ thuật" />
@@ -84,7 +84,7 @@ export default function CraftAndDesign() {
         </section>
 
         {/* hoàn thiện từng lớp một */}
-        <section className="craft-row" data-od-id="craft-layers">
+        <section className="craft-row" style={{ "--c": "var(--linear)" }} data-od-id="craft-layers">
           <figure className="craft-figure reveal">
             <img src="/assets/images/craft/urushi-03.webp" alt="Phủ lớp hoàn thiện bằng tay" />
             <figcaption>Lớp phủ được làm và để khô, từng lớp một</figcaption>
@@ -107,7 +107,7 @@ export default function CraftAndDesign() {
         </section>
 
         {/* tương phản trong sự hài hòa — ba lớp hoàn thiện */}
-        <section className="mean-head" data-od-id="craft-expressions">
+        <section className="mean-head" style={{ "--c": "var(--silent)" }} data-od-id="craft-expressions">
           <div className="reveal">
             <span className="kicker" style={{ display: "block", marginBottom: 18 }}>03 — Chất liệu</span>
             <h2>Tương phản trong sự hài hòa</h2>

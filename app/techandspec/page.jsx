@@ -37,7 +37,7 @@ export default function TechAndSpec() {
 
         <TechSpecExperience />
 
-        <section className="techspec" data-od-id="techspec-table" style={{ borderTop: "1px solid var(--line)" }}>
+        <section className="techspec" data-od-id="techspec-table">
           <h2>THÔNG SỐ KỸ THUẬT</h2>
           <SpecAccordion items={SPECS} />
         </section>

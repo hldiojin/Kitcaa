@@ -10,11 +10,13 @@ export const metadata = {
 };
 
 // Các dòng switch đều hot-swap. Mô tả hướng tới người mới, dễ hình dung.
+// Màu ở cuối là màu thật của cần switch — cũng chính là màu con switch đó
+// trên mô hình 3D (xem lib/switch-palette.js).
 const SWITCHES = [
-  ["Linear", "switch-linear", "Hành trình mượt, đều, không khấc, không tiếng click. Dễ làm quen cho người mới.", "45 cN · 2.0 / 4.0 mm"],
-  ["Tactile", "switch-tactile", "Có một khấc nhẹ ở điểm nhận phím, cho phản hồi rõ khi gõ.", "Có khấc phản hồi"],
-  ["Clicky", "switch-clicky", "Vừa có khấc, vừa có tiếng click giòn và rõ.", "Click + khấc"],
-  ["Silent", "switch-silent", "Hành trình được giảm chấn, gõ êm gần như không tiếng — hợp gõ đêm.", "Giảm chấn, êm"],
+  ["Linear", "switch-linear", "Hành trình mượt, đều, không khấc, không tiếng click. Dễ làm quen cho người mới.", "45 cN · 2.0 / 4.0 mm", "var(--linear)"],
+  ["Tactile", "switch-tactile", "Có một khấc nhẹ ở điểm nhận phím, cho phản hồi rõ khi gõ.", "Có khấc phản hồi", "var(--tactile)"],
+  ["Clicky", "switch-clicky", "Vừa có khấc, vừa có tiếng click giòn và rõ.", "Click + khấc", "var(--clicky)"],
+  ["Silent", "switch-silent", "Hành trình được giảm chấn, gõ êm gần như không tiếng — hợp gõ đêm.", "Giảm chấn, êm", "var(--silent)"],
 ];
 
 export default function FeelAndPlay() {
@@ -24,7 +26,7 @@ export default function FeelAndPlay() {
       <main className="page" data-od-id="feelplay-page">
         <FeelPlayExperience />
 
-        <section className="section-pad" data-od-id="feelplay-video">
+        <section className="section-pad" style={{ "--c": "var(--clicky)" }} data-od-id="feelplay-video">
           <span className="kicker">Xem · Trải nghiệm</span>
           <h2>Chuyển động</h2>
           <div className="video-grid">
@@ -39,12 +41,12 @@ export default function FeelAndPlay() {
           </div>
         </section>
 
-        <section className="section-pad" data-od-id="feelplay-switches">
+        <section className="section-pad" style={{ "--c": "var(--silent)" }} data-od-id="feelplay-switches">
           <span className="kicker">Tùy biến · Hot-swap</span>
           <h2>Chọn switch của bạn</h2>
           <div className="switch-grid">
-            {SWITCHES.map(([name, img, char, spec]) => (
-              <div className="switch-card reveal" key={name} data-od-id={`switch-${name.toLowerCase()}`}>
+            {SWITCHES.map(([name, img, char, spec, c]) => (
+              <div className="switch-card reveal" key={name} style={{ "--c": c }} data-od-id={`switch-${name.toLowerCase()}`}>
                 <img src={`/assets/images/home/${img}.webp`} alt={`Switch ${name}`} />
                 <div className="name">{name}</div>
                 <div className="char">{char}</div>
