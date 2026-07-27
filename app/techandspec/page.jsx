@@ -7,18 +7,26 @@ import TechSpecExperience from "@/components/TechSpecExperience";
 export const metadata = {
   title: "Thông số — Kitca",
   description:
-    "Chính xác trong từng chi tiết — kỹ thuật đằng sau Kitca, từng bộ phận một, cùng bảng thông số kỹ thuật đầy đủ.",
+    "Tháo một chiếc bàn phím cơ ra thành từng lớp: keycap, switch, plate, PCB, khung. Kèm cách đọc các thông số bạn hay gặp khi đi mua.",
 };
 
-// Bảng thông số Kitca (accordion 7 mục).
+// Giải nghĩa những dòng thông số người mới hay gặp trên trang bán hàng nhưng
+// không biết chúng thật sự ảnh hưởng tới cái gì.
 const SPECS = [
-  ["01", "Kích thước & Trọng lượng", "Layout 65% nhỏ gọn. Khung phay chính xác, vỏ hoàn thiện thủ công; trọng lượng được cân để phím nằm chắc, cho cảm giác cao cấp trên bàn."],
-  ["02", "Chất liệu & Hoàn thiện", "Lớp sơn phủ trên khung nhôm, điểm nhấn kính, chi tiết gỗ và keycap PBT — phối hài hòa giữa vẻ bóng, nhám và trong."],
-  ["03", "PCB & Layout", "PCB hot-swap, đi dây từng phím, hỗ trợ nhiều loại switch để bạn tinh chỉnh cảm giác gõ theo ý thích — tháo lắp không cần hàn."],
-  ["04", "Layout hỗ trợ", "Hỗ trợ layout ANSI và ISO ở các bố cục 65% phổ biến, đổi phím (remap) mọi nút bằng phần mềm."],
-  ["05", "Kết nối & Điều khiển", "Kết nối có dây và không dây, kèm núm xoay tích hợp để chỉnh âm lượng và các thao tác tùy biến."],
-  ["06", "Trong hộp có gì", "Bàn phím, thẻ kim loại khắc số phiên bản, cáp, dụng cụ tháo keycap và switch, cùng vài switch dự phòng."],
-  ["07", "Bảo quản & Vệ sinh", "Lau bề mặt bằng khăn khô, mềm. Tránh dung môi và ánh nắng trực tiếp lâu để giữ độ bền và độ sâu của lớp hoàn thiện."],
+  ["01", "Layout & kích cỡ",
+    "Con số phần trăm là số phím còn lại so với bàn phím đầy đủ. 100% có cụm số; 80%/TKL bỏ cụm số; 75% xếp khít lại và giữ hàng F; 65% bỏ hàng F nhưng giữ mũi tên; 60% bỏ luôn mũi tên. Càng nhỏ càng rộng chỗ cho chuột, nhưng càng phải dùng tổ hợp Fn nhiều hơn."],
+  ["02", "Kiểu gá (mounting)",
+    "Cách cụm plate và PCB được giữ trong khung. Gasket mount kê hai lớp đệm nên gõ mềm và tiếng đầm — đây là kiểu được ưa nhất hiện nay. Top mount bắt vít vào nắp trên, chắc và đều tay hơn. Tray mount là kiểu cũ, rẻ, gõ cứng và không đều giữa các vùng."],
+  ["03", "PCB & hot-swap",
+    "Hot-swap nghĩa là switch cắm vào ổ chứ không hàn, rút ra thay được bằng tay. Xem thêm PCB có hỗ trợ đủ bố cục phím bạn cần không (Shift phải chẻ, Space chia nhiều đoạn), và có nhận phần mềm đổi phím như QMK/VIA hay không."],
+  ["04", "Plate",
+    "Tấm giữ switch, ảnh hưởng độ nảy và tiếng. Thép cứng nhất, tiếng cao và chắc. Nhôm ở giữa. FR4 (như vật liệu mạch) và POM mềm hơn, tiếng ấm và gõ êm tay hơn."],
+  ["05", "Kết nối & pin",
+    "Có dây thì độ trễ thấp nhất và không phải sạc. Không dây tiện gọn nhưng cần để ý dung lượng pin và việc có tắt được đèn nền để tiết kiệm không. Bàn phím dùng cả hai chế độ là lựa chọn an toàn."],
+  ["06", "Foam & tiêu âm",
+    "Miếng foam giữa PCB và đáy khung, cùng lớp foam mỏng dưới plate, để hút tiếng vọng rỗng. Không có foam thì tiếng gõ vang và “rẻ” hơn. Đây là món dễ tự thêm nhất nếu bàn phím của bạn nghe còn rỗng."],
+  ["07", "Bảo quản & vệ sinh",
+    "Lau khung bằng khăn mềm hơi ẩm, thổi bụi giữa các phím bằng bình khí nén. Keycap tháo ra rửa nước ấm rồi phơi khô hẳn. Tránh dung môi mạnh và đừng để nắng chiếu trực tiếp lâu ngày, nhựa sẽ ngả màu."],
 ];
 
 export default function TechAndSpec() {
@@ -27,18 +35,18 @@ export default function TechAndSpec() {
       <SiteHeader />
       <main className="page" data-od-id="techspec-page">
         <section className="ts-hero" data-od-id="techspec-hero">
-          <h1>Chính xác trong từng chi tiết</h1>
+          <h1>Tháo ra thành từng lớp</h1>
           <p>
-            Kitca mang tinh thần hoàn thiện thủ công, nhưng cũng được chế tạo cho hiệu năng hiện đại.
-            Từng chi tiết — từ thời lượng pin đến hỗ trợ phần mềm — đều được thiết kế để đáp ứng cả
-            người mới lẫn người dùng khó tính, vừa đáng tin cậy vừa tinh tế.
+            Một chiếc bàn phím cơ chỉ là mấy lớp xếp lên nhau. Rê chuột vào tên từng bộ phận ở danh
+            sách bên dưới để xem nó nằm ở đâu và làm gì — biết được chừng đó là bạn đã đọc hiểu
+            phần lớn những gì người ta bàn trong các hội nhóm phím cơ.
           </p>
         </section>
 
         <TechSpecExperience />
 
         <section className="techspec" data-od-id="techspec-table">
-          <h2>THÔNG SỐ KỸ THUẬT</h2>
+          <h2>ĐỌC THÔNG SỐ THẾ NÀO</h2>
           <SpecAccordion items={SPECS} />
         </section>
 

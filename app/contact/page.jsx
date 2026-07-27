@@ -4,7 +4,7 @@ import SiteFooter from "@/components/SiteFooter";
 export const metadata = {
   title: "Liên hệ — Kitca",
   description:
-    "Kitca — bàn phím cơ custom cho người mới bắt đầu. Liên hệ để đặt mua hoặc hỏi thêm về chiếc phím đầu tiên của bạn.",
+    "Kitca — hướng dẫn nhập môn bàn phím cơ. Gửi câu hỏi của bạn về switch, keycap hay chiếc phím đầu tiên.",
 };
 
 export default function Contact() {
@@ -24,16 +24,16 @@ export default function Contact() {
           </div>
           <div className="inner">
             <div className="eyebrow">Liên hệ</div>
-            <h1>Kết nối với Kitca</h1>
+            <h1>Còn thắc mắc gì?</h1>
             <p>
-              Cảm ơn bạn đã ghé Kitca! Nếu bạn đang tò mò về phím custom và chưa biết bắt đầu từ
-              đâu, thì đây chính là nơi dành cho bạn.
+              Kitca là một trang hướng dẫn — chúng tôi không bán bàn phím. Mục đích duy nhất là để
+              một người chưa biết gì về phím cơ vẫn đọc hiểu và tự chọn được chiếc đầu tiên.
             </p>
             <p>
-              Có câu hỏi, hoặc muốn đặt một chiếc Kitca cho riêng mình? Hãy nhắn cho chúng tôi —
-              Kitca sẽ đồng hành cùng bạn từ những phím đầu tiên.
+              Nếu có chỗ nào trong bài còn khó hiểu, hoặc bạn đang cân nhắc giữa hai lựa chọn mà
+              chưa quyết được, cứ nhắn cho chúng tôi. Góp ý để nội dung dễ hiểu hơn thì càng quý.
             </p>
-            <a className="cta" href="/" data-od-id="contact-cta">Khám phá Kitca</a>
+            <a className="cta" href="/feelandplay" data-od-id="contact-cta">Nghe thử bốn dòng switch</a>
           </div>
         </section>
         <SiteFooter />

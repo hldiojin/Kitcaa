@@ -1,26 +1,68 @@
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import ScrollReveal from "@/components/ScrollReveal";
+import { SwitchAnatomy, ForceCurve, KeycapProfile, KeyUnits } from "@/components/GuideArt";
+import { SWITCHES } from "@/lib/switches";
 
 export const metadata = {
   title: "Thiết kế — Kitca",
   description:
-    "Thiết kế và hoàn thiện của Kitca — gọn gàng, tinh tế, làm ra để bạn muốn gõ mỗi ngày.",
+    "Hướng dẫn về switch và keycap cho người mới: bên trong con switch có gì, khác nhau ở đâu, và chọn keycap theo biên dạng, chất nhựa, kiểu in chữ như thế nào.",
 };
 
-// Ba lớp hoàn thiện của Kitca.
-const EXPRESSIONS = [
-  ["01", "Bóng", "Lớp phủ bóng, phản chiếu ánh sáng với chiều sâu như mặt gương."],
-  ["02", "Nhám", "Bề mặt nhám, mờ — chạm vào thấy chắc tay và điềm tĩnh."],
-  ["03", "Trong", "Lớp trong, để lộ chiều sâu ẩn bên dưới bề mặt."],
+// Ba kiểu hành trình, kèm đồ thị lực. Silent không có mặt ở đây vì nó là một
+// biến thể có đệm giảm chấn của linear/tactile, chứ không phải kiểu thứ tư.
+const CURVES = [
+  ["linear", "Linear", "var(--linear)",
+    "Lực tăng đều một mạch từ lúc chạm tới lúc tới đáy. Không có gì cản tay giữa chừng — đó là lý do nó được gọi là “trơn”."],
+  ["tactile", "Tactile", "var(--tactile)",
+    "Lực vọt lên rồi tụt xuống ngay trước điểm phím ăn. Cái “khấc” bạn cảm thấy chính là chỗ tụt đó, không phải một tiếng động."],
+  ["clicky", "Clicky", "var(--clicky)",
+    "Cùng dạng khấc như tactile, nhưng thêm một lá click bật ra thành tiếng ngay tại đỉnh. Cảm giác và âm thanh đi cùng nhau."],
 ];
 
-// Bốn điều Kitca đặt vào mỗi chiếc phím.
-const MEANINGS = [
-  ["Dễ", "dễ bắt đầu", "Kitca đến tay bạn đã lắp sẵn và gõ được ngay. Không cần biết hàn, không cần kiến thức chuyên sâu — mở hộp là chơi."],
-  ["Đẹp", "đẹp mỗi ngày", "Thiết kế tối giản, chất liệu chọn lọc. Một chiếc phím bạn muốn đặt ở nơi dễ thấy nhất trên bàn làm việc."],
-  ["Sướng", "gõ sướng tay", "Switch hot-swap, kê tay hợp lý và bộ chống rung được tinh chỉnh để mỗi phím gõ xuống đều chắc và êm."],
-  ["Riêng", "của riêng bạn", "Đổi switch, đổi keycap, đổi lớp hoàn thiện — Kitca là điểm khởi đầu để bạn tạo nên chiếc phím mang dấu ấn cá nhân."],
+// Biên dạng keycap: chiều cao và độ nghiêng từng hàng, từ hàng dưới lên trên.
+const PROFILES = [
+  {
+    id: "cherry", name: "Cherry", c: "var(--linear)", tag: "Thấp · Sculpted",
+    rows: [[26, 5], [22, 2], [21, -1], [25, -4]], spherical: false,
+    note: "Thấp nhất trong nhóm phổ biến, từng hàng nghiêng theo ngón tay. Gõ nhanh, dễ quen, và là loại dễ mua nhất.",
+  },
+  {
+    id: "oem", name: "OEM", c: "var(--tactile)", tag: "Cao vừa · Sculpted",
+    rows: [[31, 5], [27, 2], [26, -1], [30, -4]], spherical: false,
+    note: "Cao hơn Cherry một chút, thành keycap dựng đứng hơn. Đây là loại đi kèm phần lớn bàn phím bán sẵn nên ai cũng đã quen tay.",
+  },
+  {
+    id: "sa", name: "SA", c: "var(--clicky)", tag: "Cao · Lòng chảo",
+    rows: [[41, 7], [35, 3], [33, -2], [39, -6]], spherical: true,
+    note: "Cao và tròn như bàn phím máy đánh chữ ngày xưa. Nhìn rất đẹp và tiếng gõ vang, nhưng cần vài ngày để tay quen độ cao.",
+  },
+  {
+    id: "dsa", name: "DSA / XDA", c: "var(--silent)", tag: "Đều · Lòng chảo",
+    rows: [[26, 0], [26, 0], [26, 0], [26, 0]], spherical: true,
+    note: "Mọi hàng cao bằng nhau nên lắp kiểu gì cũng được, rất tiện khi bàn phím có bố cục lạ. Bù lại, ngón tay không có mốc để định vị hàng.",
+  },
+];
+
+const PLASTICS = [
+  ["PBT", "var(--clicky)", "Bề mặt hơi nhám, sờ ráp tay và rất lâu bị bóng. Cứng hơn nên tiếng gõ khô và cao hơn. Đắt hơn ABS một chút, và là lựa chọn mặc định nếu bạn muốn dùng lâu."],
+  ["ABS", "var(--linear)", "Mịn và bóng nhẹ ngay từ đầu, màu in được rực rỡ hơn. Nhược điểm là sau vài tháng những phím hay chạm sẽ lên nước bóng loáng. Tiếng gõ trầm và dày hơn PBT."],
+];
+
+const LEGENDS = [
+  ["Doubleshot", "Ghép hai lớp nhựa: chữ là một khối nhựa riêng xuyên suốt thân keycap. Không bao giờ mờ, kể cả gõ mười năm. Đây là kiểu bền nhất."],
+  ["Dye-sub", "Nhuộm phẩm màu thấm vào trong nhựa bằng nhiệt. Bề mặt vẫn phẳng lì, chữ không mòn. Chỉ in được màu đậm lên nền sáng."],
+  ["Pad print / UV", "In chữ lên trên bề mặt rồi phủ bóng. Rẻ nhất, in được mọi màu, nhưng chữ sẽ mờ dần theo ngón tay. Hay gặp trên bàn phím giá thấp."],
+];
+
+const UNITS = [
+  [1, "Phím chữ, phím số"],
+  [1.25, "Ctrl, Alt, Win"],
+  [1.5, "Tab, Backslash"],
+  [1.75, "Caps Lock (một số layout)"],
+  [2.25, "Enter, Shift trái"],
+  [6.25, "Space tiêu chuẩn"],
 ];
 
 export default function CraftAndDesign() {
@@ -29,148 +71,189 @@ export default function CraftAndDesign() {
       <SiteHeader />
       <main className="page" data-od-id="craft-page">
         {/* hero */}
-        <section className="doc-hero" data-od-id="craft-hero">
-          <div className="bg"><img src="/assets/images/craft/urushi-05.webp" alt="" /></div>
+        <section className="guide-hero" data-od-id="craft-hero">
           <div className="inner reveal">
             <div className="eyebrow">Thiết kế</div>
-            <h1>Làm để<br />bạn muốn gõ</h1>
-            <div className="tagline">Tối giản, tinh tế và dễ chơi</div>
+            <h1>Switch và<br />keycap</h1>
+            <div className="tagline">Hai thứ quyết định gần như mọi thứ</div>
             <p className="lede">
-              Kitca không chỉ là một bàn phím — mà là điểm bắt đầu dễ chịu để bạn bước vào thế giới
-              phím custom. Mỗi chiếc được hoàn thiện cẩn thận, để một người mới cũng có thể sở hữu
-              chiếc phím đẹp và gõ sướng ngay từ ngày đầu.
+              Khung phím và mạch điện thì chiếc nào cũng na ná nhau. Cái làm nên sự khác biệt giữa
+              hai bàn phím cơ — cảm giác dưới ngón tay, tiếng gõ, và cả diện mạo trên bàn — nằm ở
+              hai bộ phận bạn có thể tự thay: con switch bên dưới và cái keycap bên trên.
             </p>
+          </div>
+          <div className="art-wrap reveal" style={{ "--c": "var(--linear)" }}>
+            <SwitchAnatomy />
           </div>
         </section>
 
-        {/* học từ sự tối giản */}
-        <section className="craft-row" style={{ "--c": "var(--gold)" }} data-od-id="craft-tradition">
+        {/* 01 — bên trong con switch */}
+        <section className="guide-row" style={{ "--c": "var(--gold)" }} data-od-id="craft-anatomy">
           <div className="reveal">
-            <span className="kicker">01 — Triết lý</span>
-            <h2>Học từ sự tối giản</h2>
+            <span className="kicker">01 — Switch</span>
+            <h2>Bên trong có gì</h2>
           </div>
           <div className="body reveal">
             <p>
-              Thiết kế của Kitca lấy cảm hứng từ những vật dụng thủ công quen thuộc — nơi hình khối
-              được làm gọn gàng, dễ cầm nắm và không phô trương. Vẻ đẹp nằm ở chất liệu và tỉ lệ,
-              chứ không ở những chi tiết thừa.
+              Một con switch chỉ là cái công tắc lò xo nhỏ xíu. Bạn ấn keycap xuống, cái{" "}
+              <strong>cần</strong> đẩy xuống theo, tới một độ sâu nhất định thì hai{" "}
+              <strong>lá đồng</strong> bên trong chạm nhau và bàn phím báo cho máy tính biết bạn
+              vừa gõ. Buông tay, <strong>lò xo</strong> đẩy mọi thứ trở về.
             </p>
             <p>
-              Kitca đi theo tinh thần đó. Đường nét sạch sẽ, ôm theo bàn tay, những đường cong nhẹ
-              làm nổi bật chất liệu và lớp hoàn thiện. Sự tiết chế này để bề mặt và cảm giác chạm tự
-              lên tiếng — biến việc gõ phím hằng ngày thành một khoảnh khắc dễ chịu.
+              Toàn bộ khác biệt giữa các dòng switch nằm gọn trong cái cần đó: hình dáng của nó
+              quyết định tay bạn có vướng “khấc” hay không, và có chỗ cho một lá click kêu thành
+              tiếng hay không. Màu của cần cũng chính là cách người ta gọi tên dòng switch — đỏ,
+              nâu, xanh.
+            </p>
+            <p>
+              Hai <strong>chân cắm</strong> ở đáy là thứ cắm xuống mạch PCB. Trên bàn phím
+              hot-swap, chúng chỉ cắm vào lỗ chứ không hàn — nên rút ra thay được bằng tay.
             </p>
           </div>
         </section>
 
-        <section className="craft-row" style={{ "--c": "var(--clicky)" }} data-od-id="craft-ukiyoe">
-          <figure className="craft-figure pair reveal">
-            <img src="/assets/images/craft/ukiyo-e-05.png" alt="Tranh minh họa nghệ thuật" />
-            <img src="/assets/images/craft/ukiyo-e-07.png" alt="Tranh minh họa nghệ thuật" />
-            <img src="/assets/images/craft/ukiyo-e-03.png" alt="Tranh minh họa nghệ thuật" />
-            <img src="/assets/images/craft/ukiyo-e-06.png" alt="Tranh minh họa nghệ thuật" />
-          </figure>
-          <div className="body reveal">
-            <span className="kicker">Cảm hứng</span>
-            <h2 style={{ fontSize: "clamp(24px,3vw,42px)", marginBottom: 20 }}>
-              Bắt nguồn từ vẻ đẹp của sự thủ công
-            </h2>
-            <p>
-              Từ những nét in mộc bản đến chất liệu sơn phủ làm bằng tay, ngôn ngữ của sự tiết chế và
-              chiều sâu hiện diện trên từng bề mặt của Kitca — nơi chất liệu, chứ không phải họa tiết,
-              mới là điều đáng chú ý.
-            </p>
-          </div>
-        </section>
-
-        {/* hoàn thiện từng lớp một */}
-        <section className="craft-row" style={{ "--c": "var(--linear)" }} data-od-id="craft-layers">
-          <figure className="craft-figure reveal">
-            <img src="/assets/images/craft/urushi-03.webp" alt="Phủ lớp hoàn thiện bằng tay" />
-            <figcaption>Lớp phủ được làm và để khô, từng lớp một</figcaption>
-          </figure>
-          <div className="body reveal">
-            <span className="kicker">02 — Quy trình</span>
-            <h2 style={{ marginBottom: 24 }}>Hoàn thiện từng lớp một</h2>
-            <p>
-              Việc tạo ra mỗi khung Kitca bắt đầu từ đôi tay của người thợ. Từng lớp phủ được làm
-              cẩn thận, để khô chậm rồi đánh bóng đến độ mịn sâu như gương. Đây là công đoạn không
-              thể vội. Mỗi lớp cần thời gian, sự tỉ mỉ và bàn tay vững vàng. Những khác biệt nhỏ về
-              vân và chiều sâu khiến mỗi khung là độc nhất — dấu ấn của bàn tay con người.
-            </p>
-            <p>
-              Vì mỗi khung được hoàn thiện hoàn toàn thủ công, số lượng luôn có hạn. Mỗi chiếc Kitca
-              thuộc một phiên bản được đánh số, gắn thẻ kim loại nhỏ khắc danh tính riêng.
-            </p>
-            <span className="tag-note">Kitca — 001 / 100</span>
-          </div>
-        </section>
-
-        {/* tương phản trong sự hài hòa — ba lớp hoàn thiện */}
-        <section className="mean-head" style={{ "--c": "var(--silent)" }} data-od-id="craft-expressions">
+        {/* 02 — ba kiểu hành trình */}
+        <section className="mean-head" style={{ "--c": "var(--linear)" }} data-od-id="craft-curves">
           <div className="reveal">
-            <span className="kicker" style={{ display: "block", marginBottom: 18 }}>03 — Chất liệu</span>
-            <h2>Tương phản trong sự hài hòa</h2>
+            <span className="kicker" style={{ display: "block", marginBottom: 18 }}>02 — Hành trình</span>
+            <h2>Ba kiểu cảm giác, nhìn thành đồ thị</h2>
             <p>
-              Với hình khối tối giản của Kitca, chất liệu trở thành nhân vật chính — đặc biệt là lớp
-              hoàn thiện. Thay vì chỉ một kiểu bề mặt, mỗi phiên bản Kitca kết hợp nhiều vẻ khác nhau.
-              Sự đan xen giữa bóng và nhám, đục và trong tạo nên một sự hài hòa tinh tế, nâng chiếc
-              phím thành một trải nghiệm cho giác quan.
+              Cách gọn nhất để hiểu “khấc” là gì: vẽ lực bạn phải ấn theo độ sâu phím đi xuống.
+              Đường thẳng nghĩa là trơn đều; chỗ nhô lên rồi tụt xuống chính là cái khấc mà ngón
+              tay cảm nhận được.
             </p>
           </div>
         </section>
-        <div className="expr-grid">
-          {EXPRESSIONS.map(([glyph, name, desc]) => (
-            <div className="expr reveal" key={name} data-od-id={`expr-${name.toLowerCase()}`}>
-              <div className="glyph">{glyph}</div>
-              <div className="romaji">{name}</div>
-              <div className="desc">{desc}</div>
+        <div className="curve-grid">
+          {CURVES.map(([kind, name, c, note]) => (
+            <div className="curve-card reveal" key={kind} style={{ "--c": c }} data-od-id={`curve-${kind}`}>
+              <ForceCurve kind={kind} label={name} />
+              <div className="cc-name">{name}</div>
+              <p className="cc-note">{note}</p>
             </div>
           ))}
         </div>
 
-        {/* dải chữ thương hiệu cỡ lớn */}
-        <div className="brand-band" aria-hidden="true">
-          {"Kitca".split("").map((c, i) => <span key={i}>{c}</span>)}
-        </div>
-
-        {/* vì sao chọn Kitca */}
-        <section className="mean-head" data-od-id="craft-meaning">
+        {/* nhắc lại bốn dòng, nối sang trang nghe thử */}
+        <section className="guide-row narrow" style={{ "--c": "var(--silent)" }} data-od-id="craft-silent">
           <div className="reveal">
-            <h2>Vì sao chọn Kitca?</h2>
+            <span className="kicker">Còn Silent thì sao?</span>
+            <h2>Dòng thứ tư là một biến thể</h2>
+          </div>
+          <div className="body reveal">
             <p>
-              Kitca ra đời cho những người muốn bước vào thế giới phím custom mà chưa biết bắt đầu từ
-              đâu. Bốn điều dưới đây là những gì chúng tôi đặt vào mỗi chiếc phím — và cũng là lời
-              hứa của Kitca với bạn.
+              Silent không phải kiểu hành trình thứ tư. Nó là một con linear hoặc tactile được gắn
+              thêm đệm cao su ở hai đầu hành trình, để nuốt tiếng va chạm lúc phím chạm đáy và lúc
+              bật lên. Đồ thị lực gần như y hệt bản gốc — chỉ có tiếng là biến mất.
+            </p>
+            <p>
+              Đổi lại, cái đệm đó làm cảm giác ở đáy hơi mềm và “bèo”, và hành trình ngắn hơn một
+              chút. Có người thấy dễ chịu, có người thấy hụt tay. Nghe và gõ thử là cách duy nhất
+              để biết mình thuộc nhóm nào.
+            </p>
+            <div className="sw-inline">
+              {SWITCHES.map((s) => (
+                <span className="sw-pill" key={s.id} style={{ "--c": s.hex }}>
+                  <i />{s.name}
+                </span>
+              ))}
+            </div>
+            <a className="guide-link" href="/feelandplay">Nghe thử cả bốn dòng →</a>
+          </div>
+        </section>
+
+        {/* 03 — keycap: biên dạng */}
+        <section className="mean-head" style={{ "--c": "var(--clicky)" }} data-od-id="craft-profiles">
+          <div className="reveal">
+            <span className="kicker" style={{ display: "block", marginBottom: 18 }}>03 — Keycap</span>
+            <h2>Biên dạng: cao thấp và độ nghiêng</h2>
+            <p>
+              “Profile” là dáng của bộ keycap nhìn ngang. Loại sculpted có mỗi hàng một độ cao và
+              độ nghiêng riêng để ôm theo ngón tay; loại đều thì hàng nào cũng như nhau. Đây là
+              thứ ảnh hưởng tới tư thế tay nhiều hơn bạn nghĩ.
             </p>
           </div>
         </section>
-        <div className="mean-grid">
-          {MEANINGS.map(([k, en, d]) => (
-            <div className="mean reveal" key={k}>
-              <div className="k">{k}</div>
-              <div className="en">{en}</div>
-              <p className="d">{d}</p>
+        <div className="profile-grid">
+          {PROFILES.map((p) => (
+            <div className="profile-card reveal" key={p.id} style={{ "--c": p.c }} data-od-id={`profile-${p.id}`}>
+              <KeycapProfile rows={p.rows} spherical={p.spherical} />
+              <div className="pc-head">
+                <span className="pc-name">{p.name}</span>
+                <span className="pc-tag">{p.tag}</span>
+              </div>
+              <p className="pc-note">{p.note}</p>
             </div>
           ))}
         </div>
+
+        {/* 04 — chất nhựa + kiểu in chữ */}
+        <section className="guide-row" style={{ "--c": "var(--tactile)" }} data-od-id="craft-plastic">
+          <div className="reveal">
+            <span className="kicker">04 — Chất liệu</span>
+            <h2>PBT hay ABS?</h2>
+          </div>
+          <div className="body reveal">
+            {PLASTICS.map(([name, c, note]) => (
+              <div className="mat" key={name} style={{ "--c": c }}>
+                <div className="mat-name">{name}</div>
+                <p>{note}</p>
+              </div>
+            ))}
+            <p className="muted-note">
+              Nếu phải chọn nhanh: PBT cho bộ dùng hằng ngày, ABS khi bạn mê một bộ màu mà chỉ có
+              ABS mới in ra được.
+            </p>
+          </div>
+        </section>
+
+        <section className="guide-row" style={{ "--c": "var(--gold)" }} data-od-id="craft-legend">
+          <div className="reveal">
+            <span className="kicker">05 — In chữ</span>
+            <h2>Chữ trên phím bền tới đâu</h2>
+          </div>
+          <div className="body reveal">
+            {LEGENDS.map(([name, note]) => (
+              <div className="mat" key={name}>
+                <div className="mat-name">{name}</div>
+                <p>{note}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* 06 — kích thước phím */}
+        <section className="guide-row" style={{ "--c": "var(--silent)" }} data-od-id="craft-units">
+          <div className="reveal">
+            <span className="kicker">06 — Kích thước</span>
+            <h2>Phím đo bằng “u”</h2>
+            <p className="body" style={{ marginTop: 20 }}>
+              Một phím chữ thường là 1u. Mọi phím còn lại được tính theo bội số của nó. Biết mấy
+              con số này để khi mua một bộ keycap, bạn kiểm tra được là nó có đủ phím cho bố cục
+              bàn phím của mình hay không — thiếu một cái Shift đúng cỡ là coi như hụt.
+            </p>
+          </div>
+          <div className="art-wrap reveal">
+            <KeyUnits units={UNITS} />
+          </div>
+        </section>
 
         {/* lời kết */}
-        <section className="dialogue" data-od-id="craft-dialogue">
-          <div className="bg"><img src="/assets/images/craft/temple-02.webp" alt="" /></div>
+        <section className="dialogue plain" data-od-id="craft-dialogue">
           <div className="inner reveal">
-            <h2>Nơi bắt đầu một sở thích</h2>
+            <h2>Cứ thử, rồi sẽ biết mình thích gì</h2>
             <p className="body">
-              Phím cơ custom nghe có vẻ phức tạp, nhưng không nhất thiết phải thế. Kitca được tạo ra
-              để rút ngắn khoảng cách giữa “tò mò” và “chiếc phím đầu tiên”: đủ dễ để bắt đầu, đủ
-              chiều sâu để bạn khám phá lâu dài. Một chiếc phím vừa là công cụ làm việc mỗi ngày, vừa
-              là cánh cửa mở ra một sở thích mới.
+              Không ai đọc xong một trang web mà biết ngay mình hợp switch nào, keycap nào. Bộ đầu
+              tiên gần như chắc chắn sẽ không phải bộ bạn dùng lâu dài — và điều đó hoàn toàn bình
+              thường. Cái hay của bàn phím cơ nằm đúng ở chỗ đó: mọi thứ đều tháo ra thay được, nên
+              mỗi lần đổi là một lần bạn biết thêm về gu của chính mình.
             </p>
             <div className="quote">
-              “Không chiếc nào giống chiếc nào.”
+              “Chiếc phím tốt nhất là chiếc bạn gõ thấy sướng tay.”
               <small>
-                Mỗi chiếc phím mang dấu ấn của người làm ra nó và của chính bạn. Hơn cả một thiết bị,
-                đó là điểm khởi đầu cho hành trình của riêng bạn.
+                Không có bảng xếp hạng nào đúng cho tất cả mọi người. Bắt đầu từ một bộ dễ tính,
+                gõ vài tuần, rồi đổi thứ mình thấy chưa ưng.
               </small>
             </div>
           </div>

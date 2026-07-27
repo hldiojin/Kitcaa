@@ -1,16 +1,17 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 
-// 8 bộ phận hiển thị trên trang → khớp với các node trong keyboard-v3.glb.
+// 8 bộ phận hiển thị trên trang → khớp với các node trong keyboard-v3.glb,
+// xếp từ trên xuống dưới đúng thứ tự khi tháo một chiếc bàn phím cơ ra.
 const PARTS = [
-  ["keycaps", "Keycap", "Keycap PBT bền, hạn chế bóng và mòn theo thời gian."],
-  ["media-knob", "Núm xoay", "Núm xoay tích hợp cho âm lượng và các thao tác tùy biến."],
-  ["top-case", "Nắp trên", "Vỏ nhôm phủ sơn, hoàn thiện thủ công."],
-  ["metal-tag", "Thẻ kim loại", "Thẻ chứng thực khắc số, thuộc phiên bản giới hạn."],
-  ["switches", "Switch", "Switch hot-swap, tinh chỉnh theo cảm giác gõ của bạn."],
-  ["plate", "Plate", "Tấm plate để các switch gá vào."],
-  ["stabilisers", "Stab (chống rung)", "Giữ cho các phím dài ổn định và cân đều."],
-  ["bottom-case", "Nắp dưới", "Phần đế khung, có chân cao su để phím nằm chắc."],
+  ["keycaps", "Keycap", "Phần bạn chạm vào. Chất nhựa (PBT hay ABS) và biên dạng cao thấp quyết định cảm giác đầu ngón tay."],
+  ["media-knob", "Núm xoay", "Núm xoay để chỉnh âm lượng hoặc gán thao tác khác. Không bắt buộc, nhưng dùng rất tiện."],
+  ["top-case", "Nắp trên", "Nửa trên của khung. Chất liệu và độ dày khung quyết định phần lớn âm thanh bàn phím."],
+  ["switches", "Switch", "Trái tim của bàn phím cơ — mỗi phím một công tắc riêng. Chọn switch là chọn cảm giác và tiếng gõ."],
+  ["stabilisers", "Stab (chống rung)", "Bộ chống rung cho các phím dài: Space, Enter, Shift. Lắp tốt thì phím dài gõ chắc, không lạch cạch."],
+  ["plate", "Plate", "Tấm giữ switch. Plate thép cho cảm giác cứng, nhôm mềm hơn, FR4 nảy và ấm tiếng."],
+  ["pcb-board", "PCB (mạch)", "Mạch đọc tín hiệu phím. PCB hot-swap cho phép rút và cắm switch bằng tay, không cần hàn."],
+  ["bottom-case", "Nắp dưới", "Nửa dưới của khung, có chân cao su. Bên trong thường lót foam để tiếng gõ đầm hơn."],
 ];
 const BY_KEY = Object.fromEntries(PARTS.map(([k, l, d]) => [k, { l, d }]));
 

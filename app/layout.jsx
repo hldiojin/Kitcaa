@@ -11,26 +11,28 @@ const playfair = Playfair_Display({
   display: "swap",
 });
 
+const TITLE = "Kitca — Nhập môn bàn phím cơ";
+const DESC =
+  "Hướng dẫn bàn phím cơ cho người mới: switch khác nhau ra sao, nghe thử tiếng gõ từng dòng, chọn keycap, và đọc hiểu thông số khi đi mua.";
+
 export const metadata = {
   metadataBase: new URL("https://kitcaaa.vercel.app"),
-  title: "Kitca — Bàn phím cơ custom",
-  description:
-    "Kitca — bàn phím cơ custom cho người mới bắt đầu. Đẹp, gõ sướng và dễ tùy biến theo ý bạn.",
+  title: TITLE,
+  description: DESC,
   icons: { icon: "/favicon.ico" },
   openGraph: {
-    title: "Kitca — Bàn phím cơ custom",
-    description:
-      "Bàn phím cơ custom cho người mới bắt đầu. Đẹp, gõ sướng và dễ tùy biến theo ý bạn.",
+    title: TITLE,
+    description: DESC,
     url: "/",
     siteName: "Kitca",
     locale: "vi_VN",
     type: "website",
-    images: [{ url: "/assets/images/craft/urushi-05.webp", width: 1200, height: 630, alt: "Kitca — Bàn phím cơ custom" }],
+    images: [{ url: "/assets/images/home/switch-clicky.webp", width: 2160, height: 2160, alt: "Switch bàn phím cơ" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Kitca — Bàn phím cơ custom",
-    description: "Bàn phím cơ custom cho người mới bắt đầu.",
+    title: TITLE,
+    description: DESC,
   },
 };
 

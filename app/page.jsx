@@ -1,16 +1,25 @@
 import KasaneExperience from "@/components/KasaneExperience";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
+import { SWITCHES } from "@/lib/switches";
 
-// Bảng thông số Kitca (accordion 7 mục) — dùng chung với trang Thông số.
-const SPECS = [
-  ["01", "Kích thước & Trọng lượng", "Layout 65% nhỏ gọn. Khung phay chính xác, vỏ hoàn thiện thủ công; trọng lượng được cân để phím nằm chắc, cho cảm giác cao cấp trên bàn."],
-  ["02", "Chất liệu & Hoàn thiện", "Lớp sơn phủ trên khung nhôm, điểm nhấn kính, chi tiết gỗ và keycap PBT — phối hài hòa giữa vẻ bóng, nhám và trong."],
-  ["03", "PCB & Layout", "PCB hot-swap, đi dây từng phím, hỗ trợ nhiều loại switch để bạn tinh chỉnh cảm giác gõ theo ý thích — tháo lắp không cần hàn."],
-  ["04", "Layout hỗ trợ", "Hỗ trợ layout ANSI và ISO ở các bố cục 65% phổ biến, đổi phím (remap) mọi nút bằng phần mềm."],
-  ["05", "Kết nối & Điều khiển", "Kết nối có dây và không dây, kèm núm xoay tích hợp để chỉnh âm lượng và các thao tác tùy biến."],
-  ["06", "Trong hộp có gì", "Bàn phím, thẻ kim loại khắc số phiên bản, cáp, dụng cụ tháo keycap và switch, cùng vài switch dự phòng."],
-  ["07", "Bảo quản & Vệ sinh", "Lau bề mặt bằng khăn khô, mềm. Tránh dung môi và ánh nắng trực tiếp lâu để giữ độ bền và độ sâu của lớp hoàn thiện."],
+/* Câu hỏi người mới hay hỏi nhất, thay cho bảng thông số của một sản phẩm —
+   Kitca là trang hướng dẫn chứ không bán chiếc phím nào. */
+const FAQ = [
+  ["01", "Bàn phím cơ khác bàn phím thường ở chỗ nào?",
+    "Bàn phím thường dùng chung một tấm cao su cho cả bàn phím, nên phím nào cũng na ná nhau và mềm. Bàn phím cơ cho mỗi phím một công tắc riêng — gõ chắc tay hơn, bền hơn nhiều, và quan trọng nhất là bạn đổi được công tắc đó để chọn cảm giác gõ mình thích."],
+  ["02", "Mới chơi thì bắt đầu từ đâu?",
+    "Bắt đầu bằng một chiếc lắp sẵn có hot-swap, layout 65% hoặc 75%, switch linear hoặc tactile. Cắm dây vào là gõ được ngay, không cần hàn, không cần dụng cụ. Khi đã quen tay, chỉ cần rút switch ra thay là đổi hẳn cảm giác gõ mà không phải mua bàn phím mới."],
+  ["03", "Layout 65%, TKL, full-size nghĩa là gì?",
+    "Là số phím có trên bàn. Full-size có đủ cả cụm số bên phải. TKL (tenkeyless) bỏ cụm số đó. 65% bỏ thêm hàng phím F, gọn gàng và chừa nhiều chỗ cho chuột — cỡ này được người mới chọn nhiều nhất. 60% bỏ luôn cụm mũi tên, nhỏ nhất nhưng cần thời gian làm quen."],
+  ["04", "Hot-swap có thật sự cần không?",
+    "Với người mới thì rất nên có. PCB hot-swap cho phép rút và cắm switch bằng tay như thay bóng đèn, không cần hàn. Nghĩa là bạn không phải chọn đúng ngay từ đầu: thấy không hợp thì thay, mỗi lần mất vài phút và không hỏng gì cả."],
+  ["05", "Vì sao cùng một loại switch mà mỗi bàn phím một tiếng?",
+    "Vì tiếng gõ không chỉ đến từ switch. Khung phím, tấm plate giữ switch, lớp foam bên trong và cả keycap đều góp phần. Khung nhôm đặc cho tiếng đầm và gọn; khung nhựa mỏng thì vang và rỗng hơn. Đây là lý do người chơi lâu năm hay mở phím ra chèn thêm foam."],
+  ["06", "Có cần lube switch không?",
+    "Không bắt buộc. Lube là bôi một lớp mỡ mỏng vào bên trong switch cho hết tiếng ken két và mượt tay hơn. Nhiều loại switch bây giờ đã được lube sẵn từ nhà máy. Cứ dùng thử trước, thấy sạn hoặc rít thì hẵng tính."],
+  ["07", "Vệ sinh và giữ bàn phím thế nào?",
+    "Rút keycap ra bằng dụng cụ kẹp, rửa nước ấm với xà phòng loãng rồi phơi thật khô trước khi lắp lại. Phần khung lau bằng khăn mềm và thổi bụi bằng bình khí nén. Tránh dung môi mạnh, và đừng để nắng chiếu trực tiếp lâu ngày."],
 ];
 
 export default function Home() {
@@ -28,54 +37,62 @@ export default function Home() {
 
       <main id="top">
         <section className="hero" data-od-id="hero">
-          <h1>BÀN PHÍM CƠ<br /><span className="thin">CUSTOM</span></h1>
-          <div className="sub">Chiếc phím custom đầu tiên của bạn</div>
+          <h1>BÀN PHÍM CƠ<br /><span className="thin">NHẬP MÔN</span></h1>
+          <div className="sub">Hiểu chiếc phím đầu tiên của bạn</div>
           <div className="scroll-hint"><span>Cuộn để khám phá</span><span className="rail" /></div>
         </section>
 
         <section id="threeDScrollSection" data-od-id="three-d-scroll">
-          <div className="callout left" data-at="0.08" data-od-id="callout-minimalist">
-            <h2>ĐẸP TỪ ĐIỀU ĐƠN GIẢN</h2>
-            <p>Kitca theo đuổi sự tối giản — đường nét gọn gàng, màu sắc điềm tĩnh, nhưng vẫn tinh tế và ôm tay. Một chiếc bàn phím chỉ cần đặt lên bàn là đã thấy muốn gõ.</p>
-            <a className="link" href="/craftanddesign">Tìm hiểu thiết kế</a>
+          <div className="callout left" data-at="0.08" data-od-id="callout-what">
+            <h2>BÀN PHÍM CƠ LÀ GÌ?</h2>
+            <p>Bàn phím thường dùng chung một tấm cao su cho mọi phím. Bàn phím cơ cho mỗi phím một công tắc riêng — gọi là switch. Đó là lý do nó gõ chắc tay hơn, bền hơn, và đổi được cảm giác gõ theo ý bạn.</p>
           </div>
-          <div className="callout right" data-at="0.24" data-od-id="callout-craftsmanship">
-            <h2>HOÀN THIỆN TỈ MỈ</h2>
-            <p>Mỗi khung phím Kitca được lắp ráp và tinh chỉnh cẩn thận, từ lớp sơn phủ đến từng con switch. Chúng tôi chăm chút để chiếc phím đến tay bạn là gõ được ngay.</p>
-            <a className="link" href="/craftanddesign">Khám phá cách chế tác</a>
+          <div className="callout right" data-at="0.23" data-od-id="callout-start">
+            <h2>KHÔNG KHÓ NHƯ BẠN NGHĨ</h2>
+            <p>Nghe “custom” thì tưởng phải biết hàn, biết chỉnh. Thật ra một chiếc lắp sẵn cắm dây vào là gõ được ngay. Mọi thứ còn lại — đổi switch, đổi keycap — học dần cũng kịp.</p>
+            <a className="link" href="/feelandplay">Nghe thử các dòng switch</a>
           </div>
-          <div className="callout left" data-at="0.40" data-od-id="callout-contrast">
-            <h2>CHẤT LIỆU TƯƠNG PHẢN</h2>
-            <p>Với hình khối tối giản, chất liệu được đưa lên hàng đầu. Nhôm phay, lớp sơn phủ, gỗ và keycap PBT được phối hài hòa thành một tổng thể tương phản mà vẫn liền mạch.</p>
+          <div className="callout left" data-at="0.38" data-od-id="callout-case">
+            <h2>KHUNG QUYẾT ĐỊNH TIẾNG GÕ</h2>
+            <p>Cùng một bộ switch, đổi khung là đổi hẳn tiếng. Khung nhôm đặc cho tiếng đầm và gọn; khung nhựa mỏng thì vang và rỗng hơn. Lớp foam bên trong là thứ nhiều người chèn thêm để tiếng gõ dày lại.</p>
           </div>
-          <div className="callout right" data-at="0.56" data-od-id="callout-limited">
-            <h2>SẢN XUẤT GIỚI HẠN</h2>
-            <p>Vì mỗi khung phím đều được hoàn thiện thủ công, số lượng luôn có hạn. Mỗi chiếc Kitca thuộc một phiên bản được đánh số, kèm thẻ kim loại khắc riêng để chứng thực.</p>
+          <div className="callout right" data-at="0.53" data-od-id="callout-layers">
+            <h2>MỞ RA CÓ GÌ BÊN TRONG?</h2>
+            <p>Từ trên xuống: keycap, switch, tấm plate giữ switch, mạch PCB đọc phím, rồi tới khung trên và khung dưới. Biết mỗi lớp làm gì là bạn đã đủ vốn để bắt đầu.</p>
+            <a className="link" href="/techandspec">Xem từng bộ phận</a>
           </div>
-          <div className="callout left" data-at="0.72" data-od-id="callout-sensory">
-            <h2>TÙY BIẾN CẢM GIÁC GÕ</h2>
-            <p>Kitca không chỉ để nhìn — mà để cảm. Bạn có thể thay switch để tạo ra cảm giác gõ và âm thanh đúng ý mình, dù mới chơi lần đầu.</p>
-            <dl className="spec-grid">
-              <dt>Loại</dt><dd>Linear</dd>
-              <dt>Âm thanh</dt><dd>“lạch cạch gọn, đanh”</dd>
-              <dt>Lực nhấn</dt><dd>45 cN</dd>
-              <dt>Hành trình đầu</dt><dd>2.0 mm</dd>
-              <dt>Hành trình tổng</dt><dd>4.0 mm</dd>
-            </dl>
-          </div>
-          <div className="callout right" data-at="0.90" data-od-id="callout-desk">
-            <h2>HỢP MỌI GÓC BÀN</h2>
-            <p>Được thiết kế cho việc dùng hằng ngày, Kitca hợp với mọi góc làm việc. Không chỉ hòa vào không gian của bạn, mà còn nâng nó lên — thêm gọn gàng và thêm cảm hứng gõ.</p>
-            <a className="link" href="/craftanddesign">Tìm hiểu thiết kế</a>
-          </div>
+
+          {/* Chú giải lớp switch — hiện đúng lúc camera đi qua lớp switch, để bốn
+              màu đang thấy trên bàn phím có nghĩa ngay tại chỗ. */}
+          <aside className="sw-legend" id="switchLegend" data-from="0.80" data-to="1" data-od-id="switch-legend">
+            <div className="sw-legend-head">
+              <span className="k">Lớp switch</span>
+              <span className="t">Bốn dòng phổ biến — bốn cảm giác và bốn tiếng gõ khác nhau</span>
+              <a className="lnk" href="/feelandplay">Nghe thử →</a>
+            </div>
+            <div className="sw-legend-row">
+              {SWITCHES.map((s) => (
+                <div className="sw-chip" key={s.id} style={{ "--c": s.hex }}>
+                  <div className="n"><i />{s.name}</div>
+                  <div className="d">{s.feel}</div>
+                  <div className="m">{s.force} · {s.travel}</div>
+                </div>
+              ))}
+            </div>
+          </aside>
         </section>
 
         <section className="feelplay" id="feelplay" data-od-id="feel-and-play">
           <div className="fp-head"><span>CẢM</span><span>GÕ</span></div>
+          <p className="fp-blurb">
+            Đọc thì chỉ hình dung được một nửa. Sang trang Cảm &amp; Gõ để nghe thử tiếng của từng
+            dòng switch, tháo thử lớp keycap ra xem bên dưới có gì, rồi gõ thử ngay trên bàn phím
+            của bạn.
+          </p>
           <div className="fp-media">
             <div className="fp-card" data-od-id="fp-concept">
               <video src="/assets/videos/kasane-concept-reel-w1280h720.mp4" muted loop playsInline preload="metadata" />
-              <div className="label">Video giới thiệu — Xem</div>
+              <div className="label">Video giới thiệu</div>
             </div>
             <div className="fp-card" data-od-id="fp-demo">
               <video src="/assets/videos/feel-and-play-demo-medium-edited-small.mp4" muted loop playsInline preload="metadata" />
@@ -84,10 +101,10 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="techspec" id="techspec" data-od-id="tech-spec">
-          <h2>THÔNG SỐ KỸ THUẬT</h2>
+        <section className="techspec" id="techspec" data-od-id="faq">
+          <h2>CÂU HỎI THƯỜNG GẶP</h2>
           <div id="accordion">
-            {SPECS.map(([n, t, body], i) => (
+            {FAQ.map(([n, t, body], i) => (
               <div className="acc-item" data-i={i} key={n}>
                 <div className="acc-head"><span className="n">{n}</span><span className="t">{t}</span><span className="plus">+</span></div>
                 <div className="acc-body"><p>{body}</p></div>

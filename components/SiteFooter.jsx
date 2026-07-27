@@ -18,7 +18,7 @@ export default function SiteFooter({ id = "contact-anchor" }) {
           <Link key={href} href={href}>{label}</Link>
         ))}
       </nav>
-      <div className="copyright">©2026 Kitca • Đã đăng ký bản quyền · Bàn phím cơ custom cho người mới bắt đầu</div>
+      <div className="copyright">©2026 Kitca · Hướng dẫn nhập môn bàn phím cơ cho người mới</div>
     </footer>
   );
 }

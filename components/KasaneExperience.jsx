@@ -62,31 +62,46 @@ export default function KasaneExperience() {
         onAcc.push(() => head.removeEventListener("click", handler));
       });
 
-      /* ---- callout reveals + pins along the 3D timeline ---- */
+      /* ---- callout reveals along the 3D timeline ----
+         Cửa sổ hiển thị của mỗi khối rộng 13% chiều cao khối cuộn, còn các mốc
+         data-at cách nhau 15% — vừa đủ để mỗi lúc chỉ có đúng một khối chữ trên
+         màn hình, không chồng lên nhau. */
       gsap.utils.toArray(".callout").forEach((el) => {
         const at = parseFloat(el.dataset.at);
         gsap.set(el, { y: 24 });
         triggers.push(
           ScrollTrigger.create({
             trigger: "#threeDScrollSection",
-            start: () => `top+=${at * 100 - 8}% top`,
-            end: () => `top+=${at * 100 + 10}% top`,
-            onEnter: () => gsap.to(el, { opacity: 1, y: 0, duration: 0.7, ease: "power2.out" }),
-            onLeave: () => gsap.to(el, { opacity: 0, duration: 0.5 }),
-            onEnterBack: () => gsap.to(el, { opacity: 1, duration: 0.5 }),
-            onLeaveBack: () => gsap.to(el, { opacity: 0, duration: 0.4 }),
-          })
-        );
-        triggers.push(
-          ScrollTrigger.create({
-            trigger: "#threeDScrollSection",
-            start: () => `top+=${at * 100 - 18}% top`,
-            end: () => `top+=${at * 100 + 18}% top`,
-            pin: el,
-            pinSpacing: false,
+            start: () => `top+=${at * 100 - 6}% top`,
+            end: () => `top+=${at * 100 + 7}% top`,
+            // overwrite: cuộn nhanh có thể nhảy qua trọn cửa sổ trong một frame,
+            // khi đó onEnter và onLeave cùng chạy. Không dập tween cũ thì tween
+            // hiện (0.7s) sống lâu hơn tween ẩn (0.5s) và kéo chữ hiện lại.
+            onEnter: () => gsap.to(el, { opacity: 1, y: 0, duration: 0.7, ease: "power2.out", overwrite: true }),
+            onLeave: () => gsap.to(el, { opacity: 0, y: -18, duration: 0.5, overwrite: true }),
+            onEnterBack: () => gsap.to(el, { opacity: 1, y: 0, duration: 0.5, overwrite: true }),
+            onLeaveBack: () => gsap.to(el, { opacity: 0, y: 24, duration: 0.4, overwrite: true }),
           })
         );
       });
+
+      /* ---- chú giải lớp switch: hiện đúng quãng camera đi ngang lớp switch ---- */
+      const legend = document.getElementById("switchLegend");
+      const section = document.querySelector("#threeDScrollSection");
+      if (legend && section) {
+        // data-from/to là tiến độ của cảnh 3D (0→1 theo scrub). ScrollTrigger lại
+        // tính "%" theo chiều cao phần tử, trong khi quãng scrub chỉ dài bằng
+        // (chiều cao − 1 màn hình) — không quy đổi thì bảng hiện sớm ~16%.
+        const pct = (p) => p * (1 - window.innerHeight / section.offsetHeight) * 100;
+        triggers.push(
+          ScrollTrigger.create({
+            trigger: section,
+            start: () => `top+=${pct(parseFloat(legend.dataset.from))}% top`,
+            end: () => `top+=${pct(parseFloat(legend.dataset.to))}% top`,
+            onToggle: (self) => legend.classList.toggle("on", self.isActive),
+          })
+        );
+      }
 
       /* ---- fade the fixed canvas out once the 3D timeline is done ---- */
       const canvas = document.getElementById("scene-canvas");
