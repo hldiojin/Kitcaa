@@ -63,8 +63,10 @@ export default function Home() {
           </div>
 
           {/* Chú giải lớp switch — hiện đúng lúc camera đi qua lớp switch, để bốn
-              màu đang thấy trên bàn phím có nghĩa ngay tại chỗ. */}
-          <aside className="sw-legend" id="switchLegend" data-from="0.80" data-to="1" data-od-id="switch-legend">
+              màu đang thấy trên bàn phím có nghĩa ngay tại chỗ. Quãng 0.46→0.90
+              là đo trực tiếp trên hoạt cảnh: trước 0.46 lớp switch chưa lộ ra,
+              sau 0.90 máy quay đã lùi về bàn làm việc. */}
+          <aside className="sw-legend" id="switchLegend" data-from="0.46" data-to="0.90" data-od-id="switch-legend">
             <div className="sw-legend-head">
               <span className="k">Lớp switch</span>
               <span className="t">Bốn dòng phổ biến — bốn cảm giác và bốn tiếng gõ khác nhau</span>

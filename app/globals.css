@@ -388,3 +388,101 @@ footer{background:radial-gradient(70% 60% at 50% 120%,rgba(230,195,124,.10),tran
 @media (max-width:560px){
   .aud-grid{grid-template-columns:1fr}
 }
+
+/* ============================================================================
+   TRANG CHỦ — bảng màu sáng
+   ----------------------------------------------------------------------------
+   Nền giấy washi ấm, chữ mực, và đúng năm màu điểm nhấn cũ nhưng hạ độ sáng
+   xuống cho đủ tương phản trên giấy (#e6c37c đọc trên nền kem thì gần như mất
+   chữ). Tinh thần vẫn là cuốn vựng tập của bảo tàng, chỉ đổi từ bản in nền đen
+   sang bản in nền giấy.
+
+   Phạm vi: chỉ trang chủ. `#scene-canvas` là thẻ duy nhất trang chủ có mà các
+   trang khác không có, nên `:root:has(...)` khoanh vùng được ngay từ lúc trình
+   duyệt dựng trang — không cần JS, không có cú nháy đổi màu. Trình duyệt quá cũ
+   không hiểu `:has()` thì đơn giản là vẫn thấy bản nền tối như trước.
+   Muốn trải bảng màu này ra cả site thì bỏ phần `:has(#scene-canvas)` đi.
+   ========================================================================== */
+:root:has(#scene-canvas){
+  --bg:#f4f0e7;            /* giấy */
+  --bg-1:#efeadf;
+  --bg-2:#fbf9f4;          /* thẻ nổi lên trên giấy */
+  --bg-3:#f2ebdf;
+  --fg:#15171d;            /* mực */
+  --body:#4c5261;
+  --muted:#6f7686;
+  --line:rgba(21,23,29,.14);
+  --line-strong:rgba(21,23,29,.28);
+
+  --gold:#8a6316;
+  --linear:#c62f27;
+  --tactile:#9d5a1c;
+  --clicky:#1f60c4;
+  --silent:#b23a58;
+
+  --grad-warm:linear-gradient(100deg,#a8761c,#c62f27 55%,#b23a58);
+  --grad-rule:linear-gradient(90deg,transparent,rgba(21,23,29,.10) 18%,rgba(138,99,22,.45) 50%,rgba(21,23,29,.10) 82%,transparent);
+  --wash:
+    radial-gradient(70% 55% at 8% -8%,rgba(31,96,196,.10),transparent 62%),
+    radial-gradient(60% 50% at 96% 6%,rgba(198,47,39,.09),transparent 62%),
+    radial-gradient(75% 55% at 50% 108%,rgba(138,99,22,.13),transparent 66%);
+}
+
+/* Header giữ mix-blend-mode:difference, chỉ đổi chữ sang trắng: difference của
+   trắng với giấy ra mực đen, còn khi trôi ngang thân phím sẫm lại tự bật sáng.
+   Để nguyên màu mực thì trên nền giấy nó cho ra chữ nhàn nhạt, mất hút. */
+:root:has(#scene-canvas) header{color:#fff}
+:root:has(#scene-canvas) .menu-toggle .bars i{background:#fff}
+
+:root:has(#scene-canvas) #loader{background:var(--wash),#faf7f0}
+:root:has(#scene-canvas) #menu{background:var(--wash),rgba(246,242,234,.94)}
+:root:has(#scene-canvas) ::selection{background:var(--gold);color:#fff}
+
+/* Các dải section: giữ nguyên bố cục quầng màu, chỉ thay nền mực bằng nền giấy.
+   Riêng .feelplay còn tan dần ở 10% đầu: mép trên của nó giáp phần cuộn 3D vốn
+   trong suốt, để lộ nền body — mà nền body là background-attachment:fixed nên
+   hơi màu của nó neo theo khung nhìn. Nền tối thì chỗ nối chìm đi, nền sáng thì
+   thành một đường ngang rõ mồn một. */
+:root:has(#scene-canvas) .feelplay{background:radial-gradient(80% 55% at 88% 10%,rgba(31,96,196,.10),transparent 62%),radial-gradient(70% 55% at 8% 92%,rgba(198,47,39,.09),transparent 64%),linear-gradient(180deg,rgba(250,247,240,0),#faf7f0 10%,#f0ebe0 55%,#f4f0e7)}
+:root:has(#scene-canvas) .techspec{background:radial-gradient(65% 50% at 78% 6%,rgba(138,99,22,.12),transparent 64%),linear-gradient(180deg,#f4f0e7,#ede7db)}
+:root:has(#scene-canvas) footer{background:radial-gradient(70% 60% at 50% 120%,rgba(138,99,22,.14),transparent 66%),linear-gradient(180deg,#ede7db,#e5ddcd)}
+:root:has(#scene-canvas) .foot-brand{color:#e0d8c7;-webkit-text-stroke:1px rgba(138,99,22,.3)}
+:root:has(#scene-canvas) .copyright{color:#8b8373}
+:root:has(#scene-canvas) .fp-card .label{background:rgba(251,249,244,.8);color:var(--fg)}
+:root:has(#scene-canvas) .fp-card:hover{border-color:rgba(138,99,22,.45);box-shadow:0 24px 60px -34px rgba(120,86,26,.6)}
+:root:has(#scene-canvas) .sw-legend{background:linear-gradient(to top,rgba(247,244,237,.97),rgba(247,244,237,.86) 52%,transparent)}
+:root:has(#scene-canvas) .sw-legend-head .lnk{border-bottom-color:rgba(138,99,22,.5)}
+
+/* Quầng sáng quanh vạch màu là thứ chỉ hoạt động trên nền tối; trên giấy nó chỉ
+   làm nhòe mép. Đổi thành bóng đổ ngắn cho đúng chất bản in. */
+:root:has(#scene-canvas) .callout h2::before{box-shadow:0 2px 9px -3px var(--c)}
+:root:has(#scene-canvas) .sw-chip .n i{box-shadow:0 1px 5px -2px var(--c)}
+:root:has(#scene-canvas) .hero .sub::before{box-shadow:0 0 0 4px color-mix(in srgb,var(--linear) 16%,transparent)}
+
+/* Chữ của hero và các khối chú thích nằm đè lên cảnh 3D. Nền tối thì chữ sáng
+   lúc nào cũng nổi; nền giấy thì mực đen chìm nghỉm mỗi khi thân phím trôi qua
+   phía sau. Một lớp giấy mờ hắt từ mép màn hình vào giữ chữ luôn đọc được mà
+   không phải bóp nhỏ mô hình lại. */
+/* z-index âm để lớp giấy mờ nằm dưới chữ. Cách đơn giản hơn là cho các con
+   position:relative, nhưng làm vậy thì `.scroll-hint` (vốn absolute) bị đẩy
+   về relative và rơi ra giữa màn hình. */
+:root:has(#scene-canvas) .hero::before,
+:root:has(#scene-canvas) .callout::before{content:"";position:absolute;z-index:-1;pointer-events:none}
+:root:has(#scene-canvas) .hero::before{inset:0;background:linear-gradient(100deg,rgba(244,240,231,.95),rgba(244,240,231,.66) 32%,transparent 58%)}
+:root:has(#scene-canvas) .callout::before{inset:0 -8vw}
+:root:has(#scene-canvas) .callout.left::before{background:linear-gradient(90deg,rgba(244,240,231,.92) 0 44%,rgba(244,240,231,.72) 72%,transparent 96%)}
+:root:has(#scene-canvas) .callout.right::before{background:linear-gradient(270deg,rgba(244,240,231,.92) 0 44%,rgba(244,240,231,.72) 72%,transparent 96%)}
+/* Thêm một quầng giấy sát chân chữ. Lớp nền mờ phía trên lo phần lớn, nhưng
+   đúng đoạn cảnh 3D tách lớp thì thân phím trải rộng gần hết bề ngang; quầng
+   này giữ nét chữ sắc mà không phải kéo cả tấm nền mờ đè lên mô hình. */
+:root:has(#scene-canvas) .hero h1,
+:root:has(#scene-canvas) .hero .sub,
+:root:has(#scene-canvas) .callout h2,
+:root:has(#scene-canvas) .callout p,
+:root:has(#scene-canvas) .callout .link{text-shadow:0 0 10px rgba(247,244,237,.95),0 0 3px rgba(247,244,237,.9)}
+/* Dòng gợi ý cuộn nằm chính giữa đáy màn hình — tức là ngay trên khúc thân cây
+   sẫm nhất, ngoài tầm với của lớp giấy mờ bên trái. Chữ ở đây chỉ 10px và giãn
+   .34em, nét mảnh tới mức quầng sáng loang ra là nuốt luôn cả chữ: phải đổi
+   sang mực đậm rồi bó quầng lại sát nét thì mới đọc được. */
+:root:has(#scene-canvas) .scroll-hint{color:#2b303b;text-shadow:0 0 2px #f7f4ed,0 0 4px #f7f4ed,0 0 7px #f7f4ed,0 0 12px #f7f4ed}
+:root:has(#scene-canvas) .scroll-hint .rail{background:rgba(21,23,29,.3);box-shadow:0 0 6px 2px rgba(247,244,237,.9)}
